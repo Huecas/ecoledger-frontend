@@ -1,0 +1,6182 @@
+ECOLEDGER - IMPLEMENTACIÓN COMPLETA DE COMUNICACIÓN CLIENTE ↔ ADMINISTRADOR
+
+IMPORTANTE
+
+NO generes una solución desde cero.
+
+NO propongas código de ejemplo.
+
+NO entregues pseudocódigo.
+
+NO generes componentes ficticios.
+
+NO simules funcionalidades.
+
+Debes trabajar sobre la arquitectura existente.
+
+Analiza todos los archivos proporcionados antes de proponer cambios.
+
+Cada modificación debe ser compatible con el proyecto actual.
+
+Todo debe quedar listo para producción.
+
+CONTEXTO DEL PROYECTO
+
+Frontend desarrollado con:
+
+
+
+React
+
+Vite
+
+JSX
+
+Context API
+
+Hooks personalizados
+
+Arquitectura modular
+
+Dashboard administrativo
+
+Dashboard para emprendedores
+
+WebRTC existente
+
+Sistema de sockets existente
+
+Estructura actual:
+
+src/
+
+assets/
+
+utils/
+
+icons.jsx
+
+theme.js
+
+components/
+
+admin/
+
+ColaAsesorias.jsx
+
+DirectorioUsuarios.jsx
+
+GestorContenido.jsx
+
+MonitorPagos.jsx
+
+PerfilUsuarioAdmin.jsx
+
+emprendedor/
+
+BaseDocumental.jsx
+
+CalculoFiscal.jsx
+
+LibroMayor.jsx
+
+MotorAuditoria.jsx
+
+Notificaciones.jsx
+
+PerfilFiscal.jsx
+
+SalasAsesoria.jsx
+
+SoporteTickets.jsx
+
+ComponentePlanes.jsx
+
+FooterMenu.jsx
+
+GraficaBarras.jsx
+
+NavBarPublica.jsx
+
+context/
+
+AuthContext.jsx
+
+DataContext.jsx
+
+hooks/
+
+useSockets.js
+
+useWebRTC.js
+
+pages/
+
+ActualizacionesPage.jsx
+
+DashboardAdmin.jsx
+
+DashboardEmprendedor.jsx
+
+EmpresaPage.jsx
+
+EquipoPage.jsx
+
+ForoPage.jsx
+
+LandingPage.jsx
+
+LegalPage.jsx
+
+LoginPage.jsx
+
+RegistroPage.jsx
+
+SuscripcionesPage.jsx
+
+TutorialesPage.jsx
+
+services/
+
+apiService.js
+
+App.jsx
+
+main.jsx
+
+REUTILIZAR OBLIGATORIAMENTE
+
+Antes de crear cualquier archivo debes revisar:
+
+
+
+AuthContext.jsx
+
+DataContext.jsx
+
+useSockets.js
+
+useWebRTC.js
+
+DashboardAdmin.jsx
+
+DashboardEmprendedor.jsx
+
+SalasAsesoria.jsx
+
+Notificaciones.jsx
+
+DirectorioUsuarios.jsx
+
+Si alguna funcionalidad ya existe:
+
+
+
+Extenderla
+
+Mejorarla
+
+Integrarla
+
+NO duplicarla.
+
+OBJETIVO PRINCIPAL
+
+Transformar la plataforma en un sistema real de comunicación entre clientes y administradores.
+
+Todo debe ser persistente.
+
+Todo debe funcionar en tiempo real.
+
+Todo debe estar conectado a base de datos.
+
+MÓDULO 1 - CHAT EN TIEMPO REAL
+
+Implementar conversación privada cliente ↔ administrador.
+
+Características:
+
+
+
+Mensajes en tiempo real mediante Socket.io o WebSockets.
+
+Historial persistente.
+
+Estado leído/no leído.
+
+Fecha y hora.
+
+Adjuntos opcionales.
+
+Indicador escribiendo...
+
+Indicador conectado/desconectado.
+
+Indicador última conexión.
+
+Cuando un cliente envía mensaje:
+
+
+
+El administrador recibe notificación instantánea.
+
+Aparece contador de mensajes pendientes.
+
+Se actualiza sin recargar página.
+
+Cuando el administrador responde:
+
+
+
+El cliente recibe mensaje instantáneamente.
+
+MÓDULO 2 - VIDEOLLAMADAS WEBRTC
+
+Utilizar y mejorar useWebRTC.js.
+
+No reemplazarlo sin analizarlo.
+
+Implementar:
+
+
+
+Videollamada inmediata
+
+Cliente:
+
+
+
+Solicitar llamada.
+
+Administrador:
+
+
+
+Recibe solicitud.
+
+Puede aceptar.
+
+Puede rechazar.
+
+Si acepta:
+
+
+
+Se crea sala.
+
+Conexión WebRTC real.
+
+Audio real.
+
+Video real.
+
+Compartir pantalla.
+
+Videollamada programada
+
+Cliente:
+
+
+
+Selecciona fecha.
+
+Selecciona hora.
+
+Administrador:
+
+
+
+Aprueba.
+
+Reprograma.
+
+Cancela.
+
+Sistema:
+
+
+
+Genera evento.
+
+Guarda en base de datos.
+
+Envía recordatorios.
+
+Cuando llega la hora:
+
+
+
+Se habilita botón de ingreso.
+
+Se abre sala WebRTC.
+
+MÓDULO 3 - BANDEJA DE NOTIFICACIONES
+
+Implementar centro de notificaciones.
+
+Ejemplos:
+
+
+
+Nuevo mensaje.
+
+Nueva videollamada.
+
+Videollamada aprobada.
+
+Videollamada rechazada.
+
+Videollamada próxima.
+
+Al hacer clic:
+
+Debe abrir:
+
+
+
+conversación correspondiente
+
+o
+
+solicitud correspondiente.
+
+Todo en tiempo real.
+
+MÓDULO 4 - GESTIÓN DE CLIENTES
+
+Dentro de DashboardAdmin.
+
+Mostrar:
+
+
+
+Lista de clientes.
+
+Estado actual.
+
+Conectado.
+
+Desconectado.
+
+En llamada.
+
+Última actividad.
+
+Total mensajes pendientes.
+
+Videollamadas pendientes.
+
+Historial completo.
+
+Agregar búsqueda.
+
+Agregar filtros.
+
+Agregar paginación.
+
+MÓDULO 5 - SISTEMA DE AUTORIZACIONES
+
+Administrador podrá controlar:
+
+Permitir Chat
+
+Permitir Videollamadas
+
+Permitir Videollamadas Programadas
+
+Permitir Compartir Archivos
+
+Permitir Soporte Prioritario
+
+Guardar:
+
+
+
+quién autorizó
+
+cuándo autorizó
+
+qué autorizó
+
+Registrar auditoría completa.
+
+MÓDULO 6 - AUDITORÍA
+
+Registrar:
+
+
+
+Inicio de sesión
+
+Cierre de sesión
+
+Mensajes enviados
+
+Mensajes leídos
+
+Videollamadas creadas
+
+Videollamadas aceptadas
+
+Videollamadas rechazadas
+
+Cambios de permisos
+
+Cambios de estado
+
+Todo persistente.
+
+BASE DE DATOS
+
+Diseñar estructura completa.
+
+Entregar:
+
+Tablas:
+
+users
+
+roles
+
+permissions
+
+user_permissions
+
+conversations
+
+conversation_participants
+
+messages
+
+message_reads
+
+notifications
+
+video_calls
+
+video_call_participants
+
+scheduled_calls
+
+audit_logs
+
+online_status
+
+attachments
+
+Incluir:
+
+
+
+Primary Keys
+
+Foreign Keys
+
+Índices
+
+Relaciones
+
+APIS
+
+Diseñar endpoints completos.
+
+Entregar:
+
+Método HTTP
+
+Ruta
+
+Request
+
+Response
+
+Middleware
+
+Permisos
+
+Validaciones
+
+SOCKET EVENTS
+
+Definir todos los eventos:
+
+connect
+
+disconnect
+
+user-online
+
+user-offline
+
+new-message
+
+message-read
+
+typing
+
+stop-typing
+
+new-notification
+
+call-request
+
+call-accepted
+
+call-rejected
+
+call-started
+
+call-ended
+
+scheduled-call-created
+
+scheduled-call-reminder
+
+SEGURIDAD
+
+Implementar:
+
+JWT
+
+Refresh Tokens
+
+Roles
+
+Permisos
+
+Validación Backend
+
+Rate Limiting
+
+Protección XSS
+
+Protección CSRF
+
+Protección SQL Injection
+
+Protección WebSocket
+
+Auditoría
+
+ENTREGA OBLIGATORIA
+
+Después de analizar los archivos que proporcionaré:
+
+
+
+Arquitectura final.
+
+Archivos a modificar.
+
+Archivos nuevos.
+
+Código completo.
+
+Hooks modificados.
+
+Context modificados.
+
+Componentes modificados.
+
+Backend completo.
+
+Base de datos completa.
+
+Eventos Socket.io.
+
+Integración WebRTC.
+
+Flujo Frontend → Backend → Base de Datos.
+
+Pasos exactos de implementación.
+
+Migraciones necesarias.
+
+Consideraciones para producción.
+
+NO RESPONDAS HASTA ANALIZAR TODOS LOS ARCHIVOS QUE TE IRÉ ENVIANDO UNO POR UNO.
+
+
+
+
+
+
+
+
+
+hooks/useWebRTC.js
+
+import { useState, useEffect, useRef } from 'react';
+
+import { socket } from './useSockets';
+
+
+
+// AÑADIDO: Recibe salaId como tercer parámetro
+
+export const useWebRTC = (tabAsesoria, usuarioReal, salaId = 'sala_video_general') => {
+
+  const [hayVideoRemoto, setHayVideoRemoto] = useState(false);
+
+  const [microfonoActivado, setMicrofonoActivado] = useState(true);
+
+  const [camaraActivada, setCamaraActivada] = useState(true);
+
+
+
+  const videoWebcamLocalRef = useRef(null);
+
+  const videoRemotoRef = useRef(null);
+
+  const peerConnectionRef = useRef(null);
+
+  const streamLocalRef = useRef(null);
+
+
+
+  useEffect(() => {
+
+    if (tabAsesoria === 'videollamada' && usuarioReal) {
+
+      if (!socket.connected) socket.connect();
+
+      
+
+      // MODIFICADO: Asigna el ID dinámico
+
+      const salaVideoId = salaId;
+
+      socket.emit('unirse-sala-video', salaVideoId);
+
+
+
+      navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+
+        .then(stream => {
+
+          streamLocalRef.current = stream;
+
+          if (videoWebcamLocalRef.current) videoWebcamLocalRef.current.srcObject = stream;
+
+
+
+          const pc = new RTCPeerConnection({
+
+            iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] 
+
+          });
+
+          peerConnectionRef.current = pc;
+
+
+
+          stream.getTracks().forEach(track => pc.addTrack(track, stream));
+
+
+
+          pc.ontrack = (event) => {
+
+            if (videoRemotoRef.current) {
+
+              videoRemotoRef.current.srcObject = event.streams[0];
+
+              setHayVideoRemoto(true); 
+
+            }
+
+          };
+
+
+
+          pc.onicecandidate = (event) => {
+
+            if (event.candidate) {
+
+              socket.emit('webrtc-ice-candidate', { sala: salaVideoId, candidate: event.candidate });
+
+            }
+
+          };
+
+
+
+          socket.on('usuario-conectado', async () => {
+
+            const offer = await pc.createOffer();
+
+            await pc.setLocalDescription(offer);
+
+            socket.emit('webrtc-offer', { sala: salaVideoId, offer });
+
+          });
+
+
+
+          socket.on('webrtc-offer', async (offer) => {
+
+            await pc.setRemoteDescription(new RTCSessionDescription(offer));
+
+            const answer = await pc.createAnswer();
+
+            await pc.setLocalDescription(answer);
+
+            socket.emit('webrtc-answer', { sala: salaVideoId, answer });
+
+          });
+
+
+
+          socket.on('webrtc-answer', async (answer) => {
+
+            await pc.setRemoteDescription(new RTCSessionDescription(answer));
+
+          });
+
+
+
+          socket.on('webrtc-ice-candidate', async (candidate) => {
+
+            await pc.addIceCandidate(new RTCIceCandidate(candidate));
+
+          });
+
+        })
+
+        .catch(err => {
+
+          console.error("Error al inicializar dispositivos:", err);
+
+          alert("Permite el acceso a cámara y micrófono.");
+
+        });
+
+
+
+      return () => {
+
+        if (streamLocalRef.current) streamLocalRef.current.getTracks().forEach(track => track.stop());
+
+        if (peerConnectionRef.current) peerConnectionRef.current.close();
+
+        socket.off('usuario-conectado');
+
+        socket.off('webrtc-offer');
+
+        socket.off('webrtc-answer');
+
+        socket.off('webrtc-ice-candidate');
+
+        setHayVideoRemoto(false);
+
+      };
+
+    }
+
+  }, [tabAsesoria, usuarioReal, salaId]); // Añadido a dependencias
+
+
+
+  const toggleMicrofono = () => {
+
+    const audioTrack = streamLocalRef.current?.getAudioTracks()[0];
+
+    if (audioTrack) {
+
+      audioTrack.enabled = !audioTrack.enabled;
+
+      setMicrofonoActivado(audioTrack.enabled);
+
+    }
+
+  };
+
+
+
+  const toggleCamara = () => {
+
+    const videoTrack = streamLocalRef.current?.getVideoTracks()[0];
+
+    if (videoTrack) {
+
+      videoTrack.enabled = !videoTrack.enabled;
+
+      setCamaraActivada(videoTrack.enabled);
+
+    }
+
+  };
+
+
+
+  return {
+
+    videoWebcamLocalRef, videoRemotoRef, hayVideoRemoto, 
+
+    microfonoActivado, camaraActivada, toggleMicrofono, toggleCamara
+
+  };
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hooks/useSockets.js
+
+import { useState, useEffect, useRef } from 'react';
+
+import { io } from 'socket.io-client';
+
+
+
+export const socket = io('http://localhost:3000', {
+
+  transports: ['websocket', 'polling'],
+
+  autoConnect: false
+
+});
+
+
+
+// AÑADIDO: Recibe salaId como tercer parámetro
+
+export const useSockets = (tabAsesoria, usuarioReal, salaId = 'sala_chat_general') => {
+
+  const [chatMensajes, setChatMensajes] = useState([]);
+
+  const [nuevoMensaje, setNuevoMensaje] = useState('');
+
+  const chatEndRef = useRef(null);
+
+
+
+  useEffect(() => {
+
+    if (tabAsesoria === 'chat' && usuarioReal) {
+
+      if (!socket.connected) socket.connect();
+
+      
+
+      // MODIFICADO: Usa la sala dinámica
+
+      socket.emit('unirse-sala-chat', salaId);
+
+
+
+      const escucharMensaje = (data) => {
+
+        setChatMensajes(prev => prev.some(msg => msg.id === data.id) ? prev : [...prev, data]);
+
+      };
+
+
+
+      socket.on('recibir-mensaje', escucharMensaje);
+
+      return () => socket.off('recibir-mensaje', escucharMensaje);
+
+    }
+
+  }, [tabAsesoria, usuarioReal, salaId]);
+
+
+
+  const enviarMensajeChatReal = () => {
+
+    if (!nuevoMensaje.trim() || !usuarioReal) return;
+
+    
+
+    const msgData = {
+
+      id: Date.now().toString() + Math.random().toString(36).substr(2, 5),
+
+      sala: salaId, // MODIFICADO: Emite a la sala dinámica
+
+      emisor: usuarioReal.rol === 'admin' ? 'admin' : 'cliente',
+
+      nombre: usuarioReal.nombre_completo,
+
+      texto: nuevoMensaje,
+
+      hora: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+
+    };
+
+
+
+    socket.emit('enviar-mensaje', msgData);
+
+    setChatMensajes(prev => [...prev, msgData]);
+
+    setNuevoMensaje('');
+
+  };
+
+
+
+  return { chatMensajes, nuevoMensaje, setNuevoMensaje, enviarMensajeChatReal, chatEndRef };
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+context/AuthContext.jsx
+
+import { createContext, useContext, useState } from 'react';
+
+
+
+const AuthContext = createContext();
+
+
+
+// eslint-disable-next-line react-refresh/only-export-components
+
+export const useAuth = () => useContext(AuthContext);
+
+
+
+export const AuthProvider = ({ children }) => {
+
+  const [usuarioReal, setUsuarioReal] = useState(null);
+
+
+
+  const manejarLogin = async (formLogin, setVista, setTabActiva) => {
+
+    if (!formLogin.correo || !formLogin.contrasena) return alert("Por favor, ingresa tu correo y contraseña.");
+
+    
+
+    // Validamos que el campo no esté vacío si es admin
+
+    if (formLogin.rol === 'admin' && !formLogin.token2FA) {
+
+      return alert("Acceso Denegado: Por favor ingresa el Token de 6 dígitos.");
+
+    }
+
+
+
+    try {
+
+      // CONEXIÓN 100% REAL A TU BACKEND
+
+      const respuesta = await fetch('http://localhost:3000/api/login', {
+
+        method: 'POST',
+
+        headers: { 'Content-Type': 'application/json' },
+
+        body: JSON.stringify({
+
+          correo: formLogin.correo,
+
+          contrasena: formLogin.contrasena,
+
+          rol: formLogin.rol,
+
+          token2FA: formLogin.token2FA // <-- ¡ESTO FALTABA! Ahora sí lo mandamos
+
+        })
+
+      });
+
+
+
+      const data = await respuesta.json();
+
+
+
+      // Si el backend rechaza la entrada, mostramos el error exacto (ej. Contraseña incorrecta)
+
+      if (!respuesta.ok) {
+
+        return alert(data.error || "Error al iniciar sesión. Verifica tus credenciales.");
+
+      }
+
+
+
+      // Guardamos el token JWT para mantener la sesión
+
+      if (data.token) {
+
+        localStorage.setItem('ecoLedger_token', data.token);
+
+      }
+
+
+
+      // INYECTAMOS LA DATA REAL AL ESTADO
+
+      setUsuarioReal(data.usuario);
+
+      setVista('dashboard');
+
+      setTabActiva(data.usuario.rol === 'admin' ? 'admin_dashboard' : 'dashboard');
+
+      
+
+    } catch (error) {
+
+      console.error("Error en conexión de Login:", error);
+
+      alert("No se pudo conectar con el servidor backend. Verifica que Node.js esté corriendo.");
+
+    }
+
+  };
+
+
+
+  const cerrarSesion = (setVista) => {
+
+    localStorage.removeItem('ecoLedger_token');
+
+    setUsuarioReal(null);
+
+    setVista('landing');
+
+  };
+
+
+
+  return (
+
+    <AuthContext.Provider value={{ usuarioReal, setUsuarioReal, manejarLogin, cerrarSesion }}>
+
+      {children}
+
+    </AuthContext.Provider>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+context/DataContext.jsx
+
+import { createContext, useContext, useState } from 'react';
+
+import { apiService } from '../services/apiService';
+
+import { useAuth } from './AuthContext';
+
+
+
+const DataContext = createContext();
+
+
+
+// eslint-disable-next-line react-refresh/only-export-components
+
+export const useData = () => useContext(DataContext);
+
+
+
+export const DataProvider = ({ children }) => {
+
+  const { usuarioReal } = useAuth();
+
+  const [movimientos, setMovimientos] = useState([]);
+
+  const [asesorias, setAsesorias] = useState([]);
+
+  const [listaUsuarios, setListaUsuarios] = useState([]);
+
+
+
+  const cargarDatos = async () => {
+
+    try {
+
+      const datosMov = await apiService.obtenerMovimientos();
+
+      setMovimientos(Array.isArray(datosMov) ? datosMov : []);
+
+
+
+      const datosCitas = await apiService.obtenerAsesorias();
+
+      setAsesorias(Array.isArray(datosCitas) ? datosCitas : []);
+
+
+
+      if (usuarioReal?.rol === 'admin') {
+
+        const datosUsr = await apiService.obtenerUsuarios();
+
+        setListaUsuarios(Array.isArray(datosUsr) ? datosUsr : []);
+
+      }
+
+    } catch (error) {
+
+      console.warn("Fallo en API, cargando entorno local seguro.", error);
+
+    }
+
+  };
+
+
+
+  const guardarRegistroBD = async (nuevoMovimiento) => {
+
+    try {
+
+      await apiService.crearMovimiento(nuevoMovimiento);
+
+      cargarDatos();
+
+    } catch (error) {
+
+      console.warn("Aplicando fallback local.", error);
+
+      const mockLog = { ...nuevoMovimiento, id_movimiento: Date.now(), fecha: new Date().toISOString() };
+
+      setMovimientos([mockLog, ...movimientos]);
+
+    }
+
+  };
+
+
+
+  const borrarRegistroBD = async (id) => {
+
+    if (!window.confirm('¿Estás seguro de querer purgar este asiento permanentemente?')) return;
+
+    try {
+
+      await apiService.eliminarMovimiento(id);
+
+      cargarDatos();
+
+    } catch (error) {
+
+      console.warn("Error al eliminar registro:", error);
+
+      setMovimientos(movimientos.filter(m => m.id_movimiento !== id));
+
+    }
+
+  };
+
+
+
+  return (
+
+    <DataContext.Provider value={{ 
+
+      movimientos, asesorias, setAsesorias, listaUsuarios, 
+
+      cargarDatos, guardarRegistroBD, borrarRegistroBD 
+
+    }}>
+
+      {children}
+
+    </DataContext.Provider>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pages/DashboardAdmin.jsx
+
+import { useState, useMemo } from 'react';
+
+import { css } from "../assets/utils/theme";
+
+import { Iconos } from "../assets/utils/icons";
+
+import { useData } from '../context/DataContext';
+
+
+
+/**
+
+ * @component DashboardAdmin
+
+ * @description Panel de control centralizado (Nivel 5) para la administración del ecosistema EcoLedger.
+
+ * Mantiene una arquitectura explícita y extendida para garantizar la separación de dominios 
+
+ * (Auditoría, Soporte, Sistemas y Pagos) sin comprometer la legibilidad ni la escalabilidad a futuro.
+
+ */
+
+export const DashboardAdmin = () => {
+
+  // ============================================================================
+
+  // 1. ESTADOS DE INTERFAZ Y CONEXIÓN A BÓVEDA DE DATOS
+
+  // ============================================================================
+
+  
+
+  // Estado estricto para controlar el enrutamiento interno del panel
+
+  const [areaActiva, setAreaActiva] = useState('anette');
+
+
+
+  // Extracción del árbol de datos real desde el proveedor global (PostgreSQL)
+
+  const { listaUsuarios, asesorias, movimientos } = useData();
+
+
+
+  // ============================================================================
+
+  // 2. MOTORES DE CÁLCULO DINÁMICO Y TELEMETRÍA (100% REAL)
+
+  // ============================================================================
+
+
+
+  // Motor Financiero (Área Eliu): Cálculo de Ingresos Recurrentes (MRR)
+
+  const usuariosPremium = useMemo(() => {
+
+    return listaUsuarios.filter(usuario => usuario.plan_suscripcion === 'Premium');
+
+  }, [listaUsuarios]);
+
+  
+
+  const ingresosMRR = useMemo(() => {
+
+    return usuariosPremium.length * 199; // Factor de conversión del plan Premium actual
+
+  }, [usuariosPremium]);
+
+
+
+  // Motor de Soporte (Área Briza): Detección de Tickets en Cola
+
+  const ticketsPendientes = useMemo(() => {
+
+    return asesorias.filter(asesoria => asesoria.estado === 'PENDIENTE');
+
+  }, [asesorias]);
+
+
+
+  // Motor de Auditoría (Área Anette): Nodos con actividad financiera detectada
+
+  const balanzasPendientes = useMemo(() => {
+
+    // Usamos un Set para obtener identificadores únicos de usuarios con movimientos
+
+    const usuariosConMovimientos = new Set(movimientos.map(movimiento => movimiento.id_usuario));
+
+    return usuariosConMovimientos.size;
+
+  }, [movimientos]);
+
+
+
+  // Motor de Infraestructura (Área José Miguel): Peso volumétrico de la Base de Datos
+
+  const totalRegistrosBD = useMemo(() => {
+
+    return listaUsuarios.length + asesorias.length + movimientos.length;
+
+  }, [listaUsuarios, asesorias, movimientos]);
+
+  
+
+  const pesoEstimadoKB = useMemo(() => {
+
+    return (totalRegistrosBD * 15.5).toFixed(2); // Asignación de 15.5KB promedio por fila SQL
+
+  }, [totalRegistrosBD]);
+
+
+
+  // ============================================================================
+
+  // 3. RENDERIZADO PRINCIPAL DE LA INTERFAZ
+
+  // ============================================================================
+
+
+
+  return (
+
+    <div style={{ maxWidth: '1200px', animation: 'fadeIn 0.3s ease' }}>
+
+      
+
+      {/* --- ENCABEZADO DEL CENTRO DE MANDO --- */}
+
+      <div style={{ marginBottom: '30px' }}>
+
+        <h2 style={{ color: '#0f172a', fontSize: '28px', margin: '0 0 10px 0', fontWeight: '900' }}>
+
+            Centro de Mando General (Nivel 5)
+
+        </h2>
+
+        <p style={{ color: '#475569', margin: 0, fontWeight: '500' }}>
+
+            Selecciona el departamento que deseas monitorear. Todos los datos están sincronizados con la Bóveda SQL en tiempo real.
+
+        </p>
+
+      </div>
+
+
+
+      {/* ============================================================================
+
+          TARJETAS DE NAVEGACIÓN EXTENDIDAS (DECLARACIÓN EXPLÍCITA)
+
+          ============================================================================ */}
+
+      <div style={{ display: 'flex', gap: '15px', marginBottom: '30px', flexWrap: 'wrap' }}>
+
+        
+
+        {/* 1. Área de Anette (Auditoría y Fiscal) */}
+
+        <div 
+
+          onClick={() => setAreaActiva('anette')}
+
+          style={{ 
+
+            flex: 1, 
+
+            minWidth: '200px', 
+
+            backgroundColor: areaActiva === 'anette' ? '#0f172a' : '#fff', 
+
+            color: areaActiva === 'anette' ? '#fff' : '#0f172a', 
+
+            padding: '20px', 
+
+            borderRadius: '16px', 
+
+            border: '1px solid #cbd5e1', 
+
+            cursor: 'pointer', 
+
+            transition: 'all 0.2s', 
+
+            boxShadow: areaActiva === 'anette' ? '0 10px 15px -3px rgba(15,23,42,0.3)' : '0 4px 6px rgba(0,0,0,0.05)' 
+
+          }}
+
+        >
+
+          <span style={{ fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase', color: areaActiva === 'anette' ? '#94a3b8' : '#64748b' }}>
+
+              Anette
+
+          </span>
+
+          <h3 style={{ margin: '5px 0 0 0', fontSize: '18px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
+
+            {Iconos.Auditoria} Auditoría y Fiscal
+
+          </h3>
+
+        </div>
+
+
+
+        {/* 2. Área de Briza (Usuarios y Soporte) */}
+
+        <div 
+
+          onClick={() => setAreaActiva('briza')}
+
+          style={{ 
+
+            flex: 1, 
+
+            minWidth: '200px', 
+
+            backgroundColor: areaActiva === 'briza' ? '#0f172a' : '#fff', 
+
+            color: areaActiva === 'briza' ? '#fff' : '#0f172a', 
+
+            padding: '20px', 
+
+            borderRadius: '16px', 
+
+            border: '1px solid #cbd5e1', 
+
+            cursor: 'pointer', 
+
+            transition: 'all 0.2s', 
+
+            boxShadow: areaActiva === 'briza' ? '0 10px 15px -3px rgba(15,23,42,0.3)' : '0 4px 6px rgba(0,0,0,0.05)' 
+
+          }}
+
+        >
+
+          <span style={{ fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase', color: areaActiva === 'briza' ? '#94a3b8' : '#64748b' }}>
+
+              Briza
+
+          </span>
+
+          <h3 style={{ margin: '5px 0 0 0', fontSize: '18px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
+
+            {Iconos.Usuarios} Usuarios y Soporte
+
+          </h3>
+
+        </div>
+
+
+
+        {/* 3. Área de José Miguel (Servidores y Sistemas) */}
+
+        <div 
+
+          onClick={() => setAreaActiva('jose')}
+
+          style={{ 
+
+            flex: 1, 
+
+            minWidth: '200px', 
+
+            backgroundColor: areaActiva === 'jose' ? '#0f172a' : '#fff', 
+
+            color: areaActiva === 'jose' ? '#fff' : '#0f172a', 
+
+            padding: '20px', 
+
+            borderRadius: '16px', 
+
+            border: '1px solid #cbd5e1', 
+
+            cursor: 'pointer', 
+
+            transition: 'all 0.2s', 
+
+            boxShadow: areaActiva === 'jose' ? '0 10px 15px -3px rgba(15,23,42,0.3)' : '0 4px 6px rgba(0,0,0,0.05)' 
+
+          }}
+
+        >
+
+          <span style={{ fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase', color: areaActiva === 'jose' ? '#94a3b8' : '#64748b' }}>
+
+              José Miguel
+
+          </span>
+
+          <h3 style={{ margin: '5px 0 0 0', fontSize: '18px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
+
+            {Iconos.Dashboard} Servidores y Sist.
+
+          </h3>
+
+        </div>
+
+
+
+        {/* 4. Área de Eliu (Pagos y Suscripciones) */}
+
+        <div 
+
+          onClick={() => setAreaActiva('eliu')}
+
+          style={{ 
+
+            flex: 1, 
+
+            minWidth: '200px', 
+
+            backgroundColor: areaActiva === 'eliu' ? '#0f172a' : '#fff', 
+
+            color: areaActiva === 'eliu' ? '#fff' : '#0f172a', 
+
+            padding: '20px', 
+
+            borderRadius: '16px', 
+
+            border: '1px solid #cbd5e1', 
+
+            cursor: 'pointer', 
+
+            transition: 'all 0.2s', 
+
+            boxShadow: areaActiva === 'eliu' ? '0 10px 15px -3px rgba(15,23,42,0.3)' : '0 4px 6px rgba(0,0,0,0.05)' 
+
+          }}
+
+        >
+
+          <span style={{ fontSize: '12px', fontWeight: 'bold', textTransform: 'uppercase', color: areaActiva === 'eliu' ? '#94a3b8' : '#64748b' }}>
+
+              Eliu
+
+          </span>
+
+          <h3 style={{ margin: '5px 0 0 0', fontSize: '18px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '8px' }}>
+
+            {Iconos.Pagos} Pagos y Subscrip.
+
+          </h3>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      {/* ============================================================================
+
+          CONTENEDORES DINÁMICOS POR DEPARTAMENTO (LÓGICA EXPLÍCITA)
+
+          ============================================================================ */}
+
+      
+
+      {/* -------------------------------------------------------------------------
+
+          VISTA 1: AUDITORÍA Y FISCAL (Anette)
+
+          ------------------------------------------------------------------------- */}
+
+      {areaActiva === 'anette' && (
+
+        <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+          <h3 style={{ margin: '0 0 20px 0', fontSize: '20px', color: '#0f172a', fontWeight: '900' }}>Monitor de Declaraciones y XML</h3>
+
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+
+             
+
+             {/* Indicador Analítico: Balanzas */}
+
+             <div style={{ flex: 1, backgroundColor: '#f8fafc', padding: '20px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#334155' }}>Balanzas de Comprobación Pendientes</h4>
+
+                <p style={{ fontSize: '32px', fontWeight: '900', color: '#059669', margin: 0 }}>{balanzasPendientes}</p>
+
+                <span style={{ fontSize: '12px', color: '#64748b' }}>Nodos empresariales listos para auditoría final</span>
+
+             </div>
+
+             
+
+             {/* Controles de Lote SAT */}
+
+             <div style={{ flex: 1, backgroundColor: '#f8fafc', padding: '20px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#334155' }}>Carga Masiva de XML</h4>
+
+                <button style={{ ...css.btnPrincipal, width: '100%', padding: '15px' }}>Procesar Lote SAT Criptográfico</button>
+
+             </div>
+
+          </div>
+
+        </div>
+
+      )}
+
+
+
+      {/* -------------------------------------------------------------------------
+
+          VISTA 2: USUARIOS Y SOPORTE (Briza)
+
+          ------------------------------------------------------------------------- */}
+
+      {areaActiva === 'briza' && (
+
+        <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+          <h3 style={{ margin: '0 0 20px 0', fontSize: '20px', color: '#0f172a', fontWeight: '900' }}>Tickets Activos y Moderación (Tiempo Real)</h3>
+
+          
+
+          <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+
+            <thead>
+
+              <tr>
+
+                <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px'}}>FECHA / HORA</th>
+
+                <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px'}}>IDENTIFICADOR CLIENTE</th>
+
+                <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px'}}>NOTAS DE INCIDENCIA</th>
+
+                <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px'}}>ESTADO ACTUAL</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {ticketsPendientes.length === 0 ? (
+
+                <tr>
+
+                  <td colSpan="4" style={{ padding: '30px', textAlign: 'center', color: '#94a3b8', fontWeight: 'bold' }}>
+
+                    Bandeja limpia. No existen solicitudes de soporte o auditoría encoladas.
+
+                  </td>
+
+                </tr>
+
+              ) : (
+
+                ticketsPendientes.map(ticket => (
+
+                  <tr key={ticket.id_asesoria}>
+
+                    <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', color: '#0f172a', fontWeight: 'bold'}}>
+
+                      {String(ticket.fecha_hora).replace('T', ' ')}
+
+                    </td>
+
+                    <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', color: '#334155'}}>
+
+                      {ticket.cliente_nombre || `Identificador #${ticket.id_usuario}`}
+
+                    </td>
+
+                    <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', color: '#64748b'}}>
+
+                      {ticket.notas_recomendaciones || 'El usuario no proporcionó contexto adicional.'}
+
+                    </td>
+
+                    <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0'}}>
+
+                      <span style={{ backgroundColor: '#fef3c7', color: '#d97706', padding: '6px 12px', borderRadius: '6px', fontWeight: 'bold', fontSize: '11px' }}>
+
+                        PENDIENTE DE APROBACIÓN
+
+                      </span>
+
+                    </td>
+
+                  </tr>
+
+                ))
+
+              )}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      )}
+
+
+
+      {/* -------------------------------------------------------------------------
+
+          VISTA 3: SERVIDORES Y SISTEMA (José Miguel)
+
+          ------------------------------------------------------------------------- */}
+
+      {areaActiva === 'jose' && (
+
+        <div style={{ backgroundColor: '#0f172a', borderRadius: '16px', padding: '24px', border: '1px solid #334155', color: '#f8fafc', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+          <h3 style={{ margin: '0 0 20px 0', fontSize: '20px', color: '#fff', fontWeight: '900' }}>Rendimiento de Infraestructura Server-Side</h3>
+
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+
+             
+
+             {/* Conexión con PostgreSQL */}
+
+             <div style={{ flex: 1, backgroundColor: '#1e293b', padding: '20px', borderRadius: '12px', border: '1px solid #475569' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#94a3b8' }}>Estado del Pool PostgreSQL</h4>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+
+                  <div style={{ width: '12px', height: '12px', backgroundColor: '#10b981', borderRadius: '50%', boxShadow: '0 0 10px #10b981' }}></div>
+
+                  <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#10b981' }}>ONLINE (Cifrado Activo)</span>
+
+                </div>
+
+             </div>
+
+             
+
+             {/* Métricas de Almacenamiento en Memoria */}
+
+             <div style={{ flex: 1, backgroundColor: '#1e293b', padding: '20px', borderRadius: '12px', border: '1px solid #475569' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#94a3b8', display: 'flex', justifyContent: 'space-between' }}>
+
+                  <span>Volumen Total de Registros DB</span>
+
+                  <span style={{ color: '#fff' }}>{pesoEstimadoKB} KB</span>
+
+                </h4>
+
+                <div style={{ width: '100%', backgroundColor: '#334155', height: '10px', borderRadius: '5px', marginBottom: '5px', overflow: 'hidden' }}>
+
+                  <div style={{ width: '5%', backgroundColor: '#3b82f6', height: '100%', borderRadius: '5px' }}></div>
+
+                </div>
+
+                <span style={{ fontSize: '12px', color: '#cbd5e1' }}>Celdas ocupadas en memoria: {totalRegistrosBD} transacciones.</span>
+
+             </div>
+
+          </div>
+
+        </div>
+
+      )}
+
+
+
+      {/* -------------------------------------------------------------------------
+
+          VISTA 4: PAGOS Y SUSCRIPCIONES (Eliu)
+
+          ------------------------------------------------------------------------- */}
+
+      {areaActiva === 'eliu' && (
+
+        <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+          <h3 style={{ margin: '0 0 20px 0', fontSize: '20px', color: '#0f172a', fontWeight: '900' }}>Monitor Financiero y Facturación Bruta</h3>
+
+          
+
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginBottom: '30px' }}>
+
+             
+
+             {/* Métrica: Ingresos */}
+
+             <div style={{ flex: 1, backgroundColor: '#fef3c7', padding: '20px', borderRadius: '12px', border: '1px solid #fde68a' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#92400e' }}>Ingresos MRR (Mes Actual)</h4>
+
+                <p style={{ fontSize: '32px', fontWeight: '900', color: '#b45309', margin: 0 }}>
+
+                    ${ingresosMRR.toLocaleString('es-MX')}.00 MXN
+
+                </p>
+
+             </div>
+
+             
+
+             {/* Métrica: Nodos Premium */}
+
+             <div style={{ flex: 1, backgroundColor: '#f0fdf4', padding: '20px', borderRadius: '12px', border: '1px solid #bbf7d0' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#166534' }}>Nodos Premium Activos</h4>
+
+                <p style={{ fontSize: '32px', fontWeight: '900', color: '#15803d', margin: 0 }}>
+
+                    {usuariosPremium.length} Usuarios
+
+                </p>
+
+             </div>
+
+             
+
+             {/* Métrica: Alertas de Pagos */}
+
+             <div style={{ flex: 1, backgroundColor: '#fef2f2', padding: '20px', borderRadius: '12px', border: '1px solid #fecaca' }}>
+
+                <h4 style={{ margin: '0 0 10px 0', color: '#991b1b' }}>Alertas de Facturación</h4>
+
+                <p style={{ fontSize: '32px', fontWeight: '900', color: '#b91c1c', margin: 0 }}>0</p>
+
+             </div>
+
+          </div>
+
+
+
+          <h4 style={{ margin: '0 0 15px 0', fontSize: '15px', color: '#0f172a', fontWeight: '800' }}>Logs de Facturación Reciente</h4>
+
+          
+
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+
+            <thead>
+
+              <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
+
+                <th style={{ padding: '12px' }}>HASH CLIENTE</th>
+
+                <th style={{ padding: '12px' }}>NOMBRE DEL RECEPTÁCULO</th>
+
+                <th style={{ padding: '12px' }}>APORTE FINANCIERO</th>
+
+                <th style={{ padding: '12px' }}>ESTADO DE BASE DE DATOS</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {usuariosPremium.length === 0 ? (
+
+                <tr>
+
+                  <td colSpan="4" style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontWeight: 'bold' }}>
+
+                    No existen trazas de facturación almacenadas en el servidor.
+
+                  </td>
+
+                </tr>
+
+              ) : (
+
+                usuariosPremium.map(user => (
+
+                  <tr key={user.id_usuario} style={{ borderBottom: '1px solid #f1f5f9' }}>
+
+                    <td style={{ padding: '14px 12px', color: '#94a3b8', fontWeight: 'bold', fontFamily: 'monospace', fontSize: '14px' }}>
+
+                      USR-{user.id_usuario.toString().padStart(4, '0')}
+
+                    </td>
+
+                    <td style={{ padding: '14px 12px', color: '#0f172a', fontWeight: 'bold' }}>
+
+                      {user.nombre_completo}
+
+                    </td>
+
+                    <td style={{ padding: '14px 12px', color: '#059669', fontWeight: '900' }}>
+
+                      $199.00 MXN
+
+                    </td>
+
+                    <td style={{ padding: '14px 12px' }}>
+
+                      <span style={{ backgroundColor: '#d1fae5', color: '#059669', padding: '6px 10px', borderRadius: '4px', fontWeight: 'bold', fontSize: '11px', letterSpacing: '1px' }}>
+
+                        VERIFICADO
+
+                      </span>
+
+                    </td>
+
+                  </tr>
+
+                ))
+
+              )}
+
+            </tbody>
+
+          </table>
+
+
+
+        </div>
+
+      )}
+
+
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pages/DashboardEmprendedor.jsx
+
+import { css } from '../assets/utils/theme';
+
+import { GraficaBarras } from '../components/GraficaBarras';
+
+import { Iconos } from '../assets/utils/icons';
+
+
+
+export const DashboardEmprendedor = ({ 
+
+  balanceNeto, 
+
+  ingresosTotales, 
+
+  gastosTotales, 
+
+  datosGraficaDashboard, 
+
+  movimientos, 
+
+  setTabActiva, 
+
+  borrarRegistroBD 
+
+}) => {
+
+  return (
+
+    <div>
+
+      <div style={{ display: 'flex', gap: '20px', marginBottom: '30px', flexWrap: 'wrap' }}>
+
+        <div style={css.tarjeta}>
+
+          <span style={{ color: '#475569', fontSize: '13px', fontWeight: '700', textTransform: 'uppercase' }}>Liquidez Operativa Calculada</span>
+
+          <h2 style={{ margin: '10px 0 0 0', fontSize: '32px', color: balanceNeto >= 0 ? '#0f172a' : '#ef4444', fontWeight: '900' }}>
+
+            ${balanceNeto.toLocaleString('es-MX')}
+
+          </h2>
+
+        </div>
+
+        <div style={{...css.tarjeta, borderTop: '4px solid #059669'}}>
+
+          <span style={{ color: '#475569', fontSize: '13px', fontWeight: '700', textTransform: 'uppercase' }}>Ingreso Bruto de Sistemas</span>
+
+          <h2 style={{ margin: '10px 0 0 0', fontSize: '32px', fontWeight: '900' }}>
+
+            ${ingresosTotales.toLocaleString('es-MX')}
+
+          </h2>
+
+        </div>
+
+        <div style={{...css.tarjeta, borderTop: '4px solid #ef4444'}}>
+
+          <span style={{ color: '#475569', fontSize: '13px', fontWeight: '700', textTransform: 'uppercase' }}>Flujo de Salida Agregado</span>
+
+          <h2 style={{ margin: '10px 0 0 0', fontSize: '32px', fontWeight: '900' }}>
+
+            ${gastosTotales.toLocaleString('es-MX')}
+
+          </h2>
+
+        </div>
+
+      </div>
+
+
+
+      {/* Inyección de Gráfico SVG Dinámico */}
+
+      <GraficaBarras datos={datosGraficaDashboard} titulo="Proyección de Flujo de Efectivo (Últimos 5 periodos)" />
+
+
+
+      <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)', marginTop: '30px' }}>
+
+         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+
+            <h3 style={{ margin: '0', color: '#0f172a', fontWeight: '800' }}>Log de Últimas Operaciones Ejecutadas</h3>
+
+            <button style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 'bold', cursor: 'pointer', fontSize: '14px' }} onClick={() => setTabActiva('movimientos')}>
+
+              Ver Libro Mayor Completo →
+
+            </button>
+
+         </div>
+
+         <div style={{ overflowX: 'auto' }}>
+
+           <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', minWidth: '600px' }}>
+
+             <thead>
+
+               <tr>
+
+                 <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>TIMESTAMP (UTC)</th>
+
+                 <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>NODO DESCRIPTIVO</th>
+
+                 <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>CATEGORÍA</th>
+
+                 <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>VALOR NETO</th>
+
+                 <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>RUTINA</th>
+
+               </tr>
+
+             </thead>
+
+             <tbody>
+
+               {movimientos.slice(0, 5).map(m => (
+
+                 <tr key={m.id_movimiento} style={{ transition: 'background-color 0.2s', ':hover': { backgroundColor: '#f8fafc' } }}>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', fontSize: '14px', color: '#475569', fontWeight: '500'}}>{m.fecha ? String(m.fecha).split('T')[0] : ''}</td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', fontWeight: '700', fontSize: '14px', color: '#0f172a'}}>{m.descripcion}</td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0'}}><span style={css.badge}>{m.categoria}</span></td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', color: m.tipo_movimiento === 'Ingreso' || m.tipo === 'Ingreso' ? '#065f46' : '#dc2626', fontWeight: 'bold', fontSize: '14px'}}>${Number(m.monto).toLocaleString('es-MX')}</td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0'}}><button onClick={() => borrarRegistroBD(m.id_movimiento)} style={{ background: '#fee2e2', borderRadius: '6px', padding: '6px', border: 'none', cursor: 'pointer', color: '#ef4444' }}>{Iconos.Borrar}</button></td>
+
+                 </tr>
+
+               ))}
+
+               {movimientos.length === 0 && <tr><td colSpan="5" style={{textAlign: 'center', padding: '40px', color: '#64748b', fontWeight: '600'}}>Base de datos vacía. No hay operaciones sincronizadas en la pila.</td></tr>}
+
+             </tbody>
+
+           </table>
+
+         </div>
+
+      </div>
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+components/emprendedor/SalasAsesoria.jsx
+
+import { css } from '../../assets/utils/theme';
+
+import { Iconos } from '../../assets/utils/icons';
+
+
+
+// Código corregido (líneas 4 a 7 aprox)
+
+export const SalasAsesoria = ({
+
+  tabAsesoria, setTabAsesoria, usuarioReal, hoyStr, formAsesoria, setFormAsesoria,
+
+  manejarCambioDeFecha, agendarAsesoriaBD, asesorias,
+
+  chatMensajes, chatEndRef, nuevoMensaje, setNuevoMensaje, enviarMensajeChatReal,
+
+  videoRemotoRef, hayVideoRemoto, videoWebcamLocalRef, camaraActivada,
+
+  microfonoActivado, toggleMicrofono, toggleCamara
+
+}) => {
+
+  return (
+
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+
+       <div style={{ display: 'flex', gap: '15px', marginBottom: '25px', borderBottom: '2px solid #cbd5e1', paddingBottom: '15px', flexWrap: 'wrap' }}>
+
+          <button style={{ backgroundColor: tabAsesoria === 'calendario' ? '#059669' : '#fff', color: tabAsesoria === 'calendario' ? '#fff' : '#334155', border: tabAsesoria === 'calendario' ? 'none' : '1px solid #cbd5e1', padding: '10px 20px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', boxShadow: tabAsesoria === 'calendario' ? '0 4px 6px rgba(5,150,105,0.2)' : '0 2px 4px rgba(0,0,0,0.05)', transition: 'all 0.2s' }} onClick={() => setTabAsesoria('calendario')}>📅 {usuarioReal?.rol === 'admin' ? 'Ver Cola de Citas' : 'Agendar Citas Remotas'}</button>
+
+          <button style={{ backgroundColor: tabAsesoria === 'chat' ? '#059669' : '#fff', color: tabAsesoria === 'chat' ? '#fff' : '#334155', border: tabAsesoria === 'chat' ? 'none' : '1px solid #cbd5e1', padding: '10px 20px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: tabAsesoria === 'chat' ? '0 4px 6px rgba(5,150,105,0.2)' : '0 2px 4px rgba(0,0,0,0.05)', transition: 'all 0.2s' }} onClick={() => setTabAsesoria('chat')}>{Iconos.Chat} Conexión Chat en Vivo</button>
+
+          <button style={{ backgroundColor: tabAsesoria === 'videollamada' ? '#2563eb' : '#fff', color: tabAsesoria === 'videollamada' ? '#fff' : '#334155', border: tabAsesoria === 'videollamada' ? 'none' : '1px solid #cbd5e1', padding: '10px 20px', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: tabAsesoria === 'videollamada' ? '0 4px 6px rgba(37,99,235,0.2)' : '0 2px 4px rgba(0,0,0,0.05)', transition: 'all 0.2s' }} onClick={() => setTabAsesoria('videollamada')}>{Iconos.Video} Inicializar Sala WebRTC</button>
+
+       </div>
+
+
+
+       {tabAsesoria === 'calendario' && (
+
+          <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap' }}>
+
+            {usuarioReal?.rol !== 'admin' && (
+
+              <div style={{ flex: 1, minWidth: '320px', backgroundColor: '#fff', borderRadius: '16px', padding: '30px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+                <h3 style={{ margin: '0 0 25px 0', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '10px', fontWeight: '800' }}>
+
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+
+                  Agendar Videollamada Técnica
+
+                </h3>
+
+                <label style={css.labelAuth}>Fecha de revisión (Ventana L-V)</label>
+
+                <input type="date" style={css.inputAuth} min={hoyStr} value={formAsesoria.fecha} onChange={(e) => manejarCambioDeFecha(e, (valorDeFecha) => setFormAsesoria({ ...formAsesoria, fecha: valorDeFecha }))} />
+
+                <label style={css.labelAuth}>Bloque Horario Específico</label>
+
+                <input type="time" style={css.inputAuth} value={formAsesoria.hora} onChange={e => setFormAsesoria({ ...formAsesoria, hora: e.target.value })} />
+
+                <label style={css.labelAuth}>Parámetros y Dudas a Evaluar</label>
+
+                <textarea placeholder="Ej. Necesito revisión de las facturas de material publicitario..." style={{ ...css.inputAuth, height: '100px', resize: 'none' }} value={formAsesoria.notas} onChange={e => setFormAsesoria({ ...formAsesoria, notas: e.target.value })} />
+
+                <button style={{ ...css.btnPrincipal, width: '100%' }} onClick={agendarAsesoriaBD}>Añadir Tarea al Cronograma</button>
+
+              </div>
+
+            )}
+
+
+
+            <div style={{ flex: 2, minWidth: '400px', backgroundColor: '#fff', borderRadius: '16px', padding: '30px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+              <h3 style={{ margin: '0 0 25px 0', color: '#0f172a', fontWeight: '800' }}>Pila del Sistema de Citas</h3>
+
+              <div style={{ overflowX: 'auto' }}>
+
+                <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', minWidth: '400px' }}>
+
+                  <thead>
+
+                    <tr>
+
+                      <th style={{ padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800' }}>TIMESTAMP AGENDADO</th>
+
+                      <th style={{ padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800' }}>STATUS DEL NODO</th>
+
+                      <th style={{ padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800' }}>ACCIÓN EJECUTABLE</th>
+
+                    </tr>
+
+                  </thead>
+
+                  <tbody>
+
+                    {asesorias.map(a => (
+
+                      <tr key={a.id_asesoria} style={{ transition: 'background-color 0.2s', ':hover': { backgroundColor: '#f8fafc' } }}>
+
+                        <td style={{ padding: '16px 12px', borderBottom: '1px solid #e2e8f0', fontSize: '14px', fontWeight: '700', color: '#0f172a' }}>
+
+                          {String(a.fecha_hora).replace('T', ' a las ')}
+
+                        </td>
+
+                        <td style={{ padding: '16px 12px', borderBottom: '1px solid #e2e8f0' }}>
+
+                          <span style={{ 
+
+                            backgroundColor: a.estado === 'ACEPTADA' ? '#d1fae5' : a.estado === 'RECHAZADA' ? '#fee2e2' : a.estado === 'POSPUESTA' ? '#fef3c7' : '#f1f5f9', 
+
+                            color: a.estado === 'ACEPTADA' ? '#065f46' : a.estado === 'RECHAZADA' ? '#991b1b' : a.estado === 'POSPUESTA' ? '#92400e' : '#475569', 
+
+                            padding: '6px 12px', borderRadius: '12px', fontSize: '12px', fontWeight: 'bold', 
+
+                            border: `1px solid ${a.estado === 'ACEPTADA' ? '#059669' : a.estado === 'RECHAZADA' ? '#ef4444' : a.estado === 'POSPUESTA' ? '#f59e0b' : '#94a3b8'}`
+
+                          }}>
+
+                            {a.estado || 'PENDIENTE'}
+
+                          </span>
+
+                        </td>
+
+                        <td style={{ padding: '16px 12px', borderBottom: '1px solid #e2e8f0', display: 'flex', gap: '10px' }}>
+
+                          <button style={{ backgroundColor: '#2563eb', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px', boxShadow: '0 2px 4px rgba(37,99,235,0.3)', opacity: a.estado === 'ACEPTADA' ? 1 : 0.5, transition: 'all 0.2s' }} disabled={a.estado !== 'ACEPTADA'} onClick={() => setTabAsesoria('videollamada')}>
+
+                            {Iconos.Video} Entrar a Sala WebRTC
+
+                          </button>
+
+                        </td>
+
+                      </tr>
+
+                    ))}
+
+                    {asesorias.length === 0 && (
+
+                      <tr><td colSpan="3" style={{ textAlign: 'center', padding: '40px', color: '#64748b', fontWeight: '600' }}>No hay conexiones calendarizadas pendientes.</td></tr>
+
+                    )}
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </div>
+
+          </div>
+
+       )}
+
+
+
+       {tabAsesoria === 'chat' && (
+
+          <div style={{ flex: 1, backgroundColor: '#fff', borderRadius: '16px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', minHeight: '600px', height: '100%', overflow: 'hidden', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+             <div style={{ padding: '20px', backgroundColor: '#0f172a', color: '#fff', display: 'flex', alignItems: 'center', gap: '15px', borderBottom: '2px solid #334155' }}>
+
+                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>{Iconos.Chat}</div>
+
+                <div>
+
+                  <h4 style={{ margin: 0, fontSize: '16px', fontWeight: '800' }}>
+
+                    Interfaz conectada con: {usuarioReal?.rol === 'admin' ? 'Cliente Emprendedor de Nodo 1' : 'Auditor Asignado EcoLedger'}
+
+                  </h4>
+
+                  <span style={{ fontSize: '12px', color: '#10b981', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold', marginTop: '4px' }}>● Canal Privado Encriptado AES-256 (Sockets.io Activo)</span>
+
+                </div>
+
+             </div>
+
+             
+
+             <div style={{ flex: 1, padding: '20px', overflowY: 'auto', backgroundColor: '#f1f5f9', display: 'flex', flexDirection: 'column', gap: '15px' }}>
+
+                {chatMensajes.map((msg) => {
+
+                  const esMio = (usuarioReal?.rol === 'admin' && msg.emisor === 'admin') || (usuarioReal?.rol !== 'admin' && msg.emisor === 'cliente');
+
+                  return (
+
+                    <div key={msg.id} style={{ alignSelf: esMio ? 'flex-end' : 'flex-start', maxWidth: '75%', display: 'flex', flexDirection: 'column' }}>
+
+                       <span style={{ fontSize: '12px', color: '#64748b', marginBottom: '4px', display: 'block', textAlign: esMio ? 'right' : 'left', fontWeight: 'bold' }}>{msg.nombre}</span>
+
+                       <div style={{ backgroundColor: esMio ? '#059669' : '#fff', color: esMio ? '#fff' : '#0f172a', padding: '14px 18px', borderRadius: '16px', border: esMio ? 'none' : '1px solid #cbd5e1', boxShadow: '0 2px 4px rgba(0,0,0,0.05)', lineHeight: '1.5', fontWeight: '500' }}>
+
+                          {msg.texto}
+
+                       </div>
+
+                       <span style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px', display: 'flex', justifyContent: esMio ? 'flex-end' : 'flex-start', alignItems: 'center', gap: '5px', fontWeight: 'bold' }}>
+
+                         {msg.hora} {esMio && Iconos.CheckDoble}
+
+                       </span>
+
+                    </div>
+
+                  );
+
+                })}
+
+                <div ref={chatEndRef} />
+
+             </div>
+
+             
+
+             <div style={{ padding: '20px', borderTop: '1px solid #cbd5e1', backgroundColor: '#fff', display: 'flex', gap: '10px' }}>
+
+                <input type="text" placeholder="Escribe tu sentencia segura aquí..." style={{ flex: 1, padding: '14px 20px', borderRadius: '25px', border: '1px solid #94a3b8', outline: 'none', fontSize: '15px', backgroundColor: '#f8fafc', color: '#0f172a' }} value={nuevoMensaje} onChange={e => setNuevoMensaje(e.target.value)} onKeyDown={e => e.key === 'Enter' && enviarMensajeChatReal()} />
+
+                <button style={{ backgroundColor: '#059669', color: '#fff', border: 'none', borderRadius: '50%', width: '50px', height: '50px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 6px rgba(5,150,105,0.3)', transition: 'transform 0.1s', ':active': { transform: 'scale(0.95)' } }} onClick={enviarMensajeChatReal}>
+
+                   {Iconos.Play}
+
+                </button>
+
+             </div>
+
+          </div>
+
+       )}
+
+
+
+       {tabAsesoria === 'videollamada' && (
+
+          <div style={{ flex: 1, backgroundColor: '#0f172a', borderRadius: '16px', minHeight: '600px', height: '100%', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}>
+
+             <div style={{ flex: 1, width: '100%', height: '100%', backgroundColor: '#000', position: 'relative' }}>
+
+                <video ref={videoRemotoRef} autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+
+                {!hayVideoRemoto && (
+
+                  <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', color: '#fff' }}>
+
+                    <div style={{ width: '100px', height: '100px', borderRadius: '50%', backgroundColor: '#1e293b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', margin: '0 auto 20px auto', border: '2px solid #334155', animation: 'pulse 2s infinite' }}>{Iconos.Video}</div>
+
+                    <h2 style={{ margin: '0 0 10px 0', fontWeight: '800' }}>Abriendo Petición a PeerConnection...</h2>
+
+                    <p style={{ color: '#94a3b8', fontWeight: '500' }}>Ambos nodos de la red deben estar en esta misma instancia de sala para enlazarse.</p>
+
+                  </div>
+
+                )}
+
+                
+
+                <div style={{ position: 'absolute', top: '20px', left: '20px', backgroundColor: 'rgba(15, 23, 42, 0.7)', padding: '10px 15px', borderRadius: '8px', color: '#fff', fontSize: '12px', fontWeight: 'bold', backdropFilter: 'blur(4px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+
+                  Red P2P Activa: Latencia ~45ms | ICE: Connected
+
+                </div>
+
+             </div>
+
+             
+
+             <div style={{ position: 'absolute', bottom: '100px', right: '30px', width: '220px', height: '150px', backgroundColor: '#1e293b', borderRadius: '12px', border: '3px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontWeight: 'bold', boxShadow: '0 10px 15px rgba(0,0,0,0.5)', overflow: 'hidden' }}>
+
+                <video ref={videoWebcamLocalRef} autoPlay playsInline muted style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)', filter: !camaraActivada ? 'blur(10px) brightness(0.2)' : 'none' }} />
+
+                {!camaraActivada && <div style={{ position: 'absolute', color: '#fff' }}>Cámara Desactivada</div>}
+
+             </div>
+
+             
+
+             <div style={{ position: 'absolute', bottom: '30px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '20px', backgroundColor: 'rgba(15,23,42,0.85)', padding: '15px 30px', borderRadius: '30px', backdropFilter: 'blur(10px)', border: '1px solid #334155', boxShadow: '0 10px 25px rgba(0,0,0,0.5)' }}>
+
+                <button style={{ width: '50px', height: '50px', borderRadius: '50%', border: 'none', backgroundColor: microfonoActivado ? '#475569' : '#ef4444', color: '#fff', cursor: 'pointer', fontSize: '20px', transition: 'all 0.2s', display: 'flex', justifyContent: 'center', alignItems: 'center' }} onClick={toggleMicrofono} title={microfonoActivado ? "Desactivar Micrófono" : "Activar Micrófono"}>
+
+                   {microfonoActivado ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>}
+
+                </button>
+
+                <button style={{ width: '50px', height: '50px', borderRadius: '50%', border: 'none', backgroundColor: camaraActivada ? '#475569' : '#ef4444', color: '#fff', cursor: 'pointer', fontSize: '20px', transition: 'all 0.2s', display: 'flex', justifyContent: 'center', alignItems: 'center' }} onClick={toggleCamara} title={camaraActivada ? "Desactivar Cámara" : "Activar Cámara"}>
+
+                   {camaraActivada ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></svg>}
+
+                </button>
+
+                <button style={{ width: '50px', height: '50px', borderRadius: '50%', border: 'none', backgroundColor: '#ef4444', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 6px rgba(239, 68, 68, 0.4)', transition: 'transform 0.2s', ':hover': { transform: 'scale(1.1)' } }} onClick={() => setTabAsesoria('calendario')} title="Terminar conexión segura">
+
+                   {Iconos.Cerrar}
+
+                </button>
+
+             </div>
+
+          </div>
+
+       )}
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+components/emprendedor/Notificaciones.jsx
+
+import { Iconos } from '../../assets/utils/icons';
+
+
+
+export const Notificaciones = ({ alertasSistema, procesarAlerta }) => {
+
+  return (
+
+    <div style={{ maxWidth: '800px' }}>
+
+      <h2 style={{ margin: '0 0 10px 0', color: '#0f172a', fontSize: '24px', display: 'flex', alignItems: 'center', gap: '10px', fontWeight: '900' }}>
+
+        {Iconos.Campana} Interfaz de Notificaciones del Sistema
+
+      </h2>
+
+      <p style={{ color: '#475569', marginBottom: '30px', fontWeight: '500', lineHeight: '1.6' }}>
+
+        Este panel monitorea pasivamente tus variables y te avisa automáticamente mediante rutinas cronograma si detecta declaraciones de impuestos pendientes, anomalías graves contables o recordatorios clave.
+
+      </p>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+
+        {alertasSistema.length === 0 ? (
+
+          <div style={{ padding: '30px', textAlign: 'center', backgroundColor: '#f1f5f9', borderRadius: '12px', color: '#64748b', fontWeight: '600', border: '1px dashed #cbd5e1' }}>No tienes notificaciones asíncronas pendientes en la cola del servidor.</div>
+
+        ) : (
+
+          alertasSistema.map(alerta => (
+
+            <div key={alerta.id} style={{ padding: '24px', backgroundColor: '#fff', borderRadius: '12px', borderLeft: '4px solid #ef4444', borderTop: '1px solid #cbd5e1', borderRight: '1px solid #cbd5e1', borderBottom: '1px solid #cbd5e1', display: 'flex', gap: '20px', alignItems: 'flex-start', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+              <div style={{ backgroundColor: '#fee2e2', padding: '10px', borderRadius: '50%' }}>{Iconos.AlertaRojo}</div>
+
+              <div style={{ flex: 1 }}>
+
+                <strong style={{ color: '#0f172a', fontSize: '18px', display: 'block', marginBottom: '6px', fontWeight: '800' }}>{alerta.titulo}</strong>
+
+                <p style={{ margin: '0', color: '#475569', fontSize: '15px', lineHeight: '1.6', fontWeight: '500' }}>{alerta.desc}</p>
+
+              </div>
+
+              <button style={{ backgroundColor: '#fff', color: '#ef4444', border: '2px solid #ef4444', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px', transition: 'all 0.2s', boxShadow: '0 2px 4px rgba(239,68,68,0.1)' }} onClick={() => procesarAlerta(alerta.id)}>Firmar Recibido</button>
+
+            </div>
+
+          ))
+
+        )}
+
+      </div>
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+components/admin/DirectorioUsuarios.jsx
+
+import { css } from '../../assets/utils/theme';
+
+
+
+export const DirectorioUsuarios = ({ listaUsuarios, setUsuarioSeleccionado }) => {
+
+  return (
+
+    <div style={{ maxWidth: '1000px' }}>
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+
+        <div>
+
+          <h2 style={{ color: '#0f172a', fontSize: '28px', marginBottom: '10px', fontWeight: '900' }}>Directorio de Nodos Emprendedores</h2>
+
+          <p style={{ color: '#475569', margin: 0, fontWeight: '500' }}>Panel de administración profunda de clientes activos y privilegios de planes.</p>
+
+        </div>
+
+        <input type="text" placeholder="Buscar por RFC o Nombre..." style={{...css.inputAuth, width: '300px', marginBottom: 0}} />
+
+      </div>
+
+      
+
+      <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)', overflowX: 'auto' }}>
+
+         <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', minWidth: '800px' }}>
+
+           <thead>
+
+             <tr>
+
+               <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>ID NODO</th>
+
+               <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>ENTIDAD</th>
+
+               <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>PLAN ACTIVO</th>
+
+               <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>SALUD FISCAL</th>
+
+               <th style={{padding: '12px', borderBottom: '2px solid #cbd5e1', color: '#334155', fontSize: '13px', fontWeight: '800'}}>ACCIONES</th>
+
+             </tr>
+
+           </thead>
+
+           <tbody>
+
+             {/* Validación estricta: Si el array viene vacío de PostgreSQL */}
+
+             {listaUsuarios && listaUsuarios.length === 0 ? (
+
+               <tr>
+
+                 <td colSpan="5" style={{textAlign: 'center', padding: '40px', color: '#64748b', fontWeight: '600'}}>
+
+                   No hay usuarios registrados en la base de datos.
+
+                 </td>
+
+               </tr>
+
+             ) : (
+
+               /* Mapeo de datos reales inyectados desde el backend */
+
+               listaUsuarios.map((usr) => (
+
+                 <tr key={usr.id_usuario} style={{ transition: 'background-color 0.2s', ':hover': { backgroundColor: '#f8fafc' } }}>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontSize: '13px', fontWeight: 'bold'}}>
+
+                     #{usr.id_usuario}
+
+                   </td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0', fontWeight: '800', color: '#0f172a'}}>
+
+                     {usr.nombre_completo}
+
+                     <br/>
+
+                     <span style={{fontSize: '11px', color: '#94a3b8', fontWeight: 'normal'}}>{usr.correo_electronico}</span>
+
+                   </td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0'}}>
+
+                     <span style={{
+
+                       ...css.badge, 
+
+                       backgroundColor: usr.plan_suscripcion === 'Premium' ? '#fef3c7' : usr.plan_suscripcion === 'Admin' ? '#e0e7ff' : '#f1f5f9', 
+
+                       color: usr.plan_suscripcion === 'Premium' ? '#92400e' : usr.plan_suscripcion === 'Admin' ? '#3730a3' : '#475569', 
+
+                       border: `1px solid ${usr.plan_suscripcion === 'Premium' ? '#d97706' : usr.plan_suscripcion === 'Admin' ? '#4f46e5' : '#cbd5e1'}`
+
+                     }}>
+
+                       {usr.plan_suscripcion || 'Gratuito'}
+
+                     </span>
+
+                   </td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0'}}>
+
+                     <span style={{
+
+                       color: usr.estado_salud === 'Óptima' ? '#059669' : usr.estado_salud === 'Peligro' ? '#ef4444' : '#f59e0b', 
+
+                       fontWeight: 'bold', 
+
+                       display: 'flex', 
+
+                       alignItems: 'center', 
+
+                       gap: '5px'
+
+                     }}>
+
+                       <div style={{
+
+                         width:'8px', 
+
+                         height:'8px', 
+
+                         borderRadius:'50%', 
+
+                         backgroundColor: usr.estado_salud === 'Óptima' ? '#059669' : usr.estado_salud === 'Peligro' ? '#ef4444' : '#f59e0b'
+
+                       }}></div>
+
+                       {usr.estado_salud || 'Revisión'}
+
+                     </span>
+
+                   </td>
+
+                   <td style={{padding: '16px 12px', borderBottom: '1px solid #e2e8f0'}}>
+
+                     <button 
+
+                       onClick={() => setUsuarioSeleccionado && setUsuarioSeleccionado(usr)} 
+
+                       style={{...css.btnSecundario, padding: '8px 12px', fontSize: '12px', color: '#059669', borderColor: '#059669'}}
+
+                     >
+
+                       Ver Expediente (CRM)
+
+                     </button>
+
+                   </td>
+
+                 </tr>
+
+               ))
+
+             )}
+
+           </tbody>
+
+         </table>
+
+      </div>
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+services/apiService.js
+
+const API_URL = 'http://localhost:3000/api';
+
+
+
+const getHeaders = () => {
+
+  const token = localStorage.getItem('ecoLedger_token');
+
+  return {
+
+    'Content-Type': 'application/json',
+
+    'Authorization': `Bearer ${token}`
+
+  };
+
+};
+
+
+
+export const apiService = {
+
+  obtenerMovimientos: async () => {
+
+    const res = await fetch(`${API_URL}/movimientos`, { headers: getHeaders() });
+
+    if (!res.ok) throw new Error('Error al obtener movimientos');
+
+    return res.json();
+
+  },
+
+  
+
+  crearMovimiento: async (movimiento) => {
+
+    const res = await fetch(`${API_URL}/movimientos`, {
+
+      method: 'POST',
+
+      headers: getHeaders(),
+
+      body: JSON.stringify(movimiento)
+
+    });
+
+    if (!res.ok) throw new Error('Error al crear movimiento');
+
+    return res.json();
+
+  },
+
+
+
+  eliminarMovimiento: async (id) => {
+
+    const res = await fetch(`${API_URL}/movimientos/${id}`, {
+
+      method: 'DELETE',
+
+      headers: getHeaders()
+
+    });
+
+    if (!res.ok) throw new Error('Error al eliminar movimiento');
+
+    return true;
+
+  },
+
+
+
+  obtenerAsesorias: async () => {
+
+    const res = await fetch(`${API_URL}/asesorias`, { headers: getHeaders() });
+
+    if (!res.ok) throw new Error('Error al obtener asesorías');
+
+    return res.json();
+
+  },
+
+
+
+  crearAsesoria: async (datos) => {
+
+    const res = await fetch(`${API_URL}/asesorias`, {
+
+      method: 'POST',
+
+      headers: getHeaders(),
+
+      body: JSON.stringify(datos)
+
+    });
+
+    if (!res.ok) throw new Error('Error al crear asesoría');
+
+    return res.json();
+
+  },
+
+
+
+  obtenerUsuarios: async () => {
+
+    const res = await fetch(`${API_URL}/usuarios`, { headers: getHeaders() });
+
+    if (!res.ok) throw new Error('Error al obtener usuarios');
+
+    return res.json();
+
+  }
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+App.jsx
+
+import { useState, useEffect, useMemo } from 'react';
+
+import './App.css';
+
+
+
+// ==========================================
+
+// IMPORTACIÓN DE ÍCONOS, ESTILOS, HOOKS Y CONTEXTOS
+
+// ==========================================
+
+import { Iconos } from './assets/utils/icons';
+
+import { css } from './assets/utils/theme';
+
+import { useAuth } from './context/AuthContext';
+
+import { useData } from './context/DataContext';
+
+import { useSockets } from './hooks/useSockets';
+
+import { useWebRTC } from './hooks/useWebRTC';
+
+
+
+// ==========================================
+
+// PÁGINAS Y COMPONENTES PÚBLICOS
+
+// ==========================================
+
+import { ComponentePlanes } from './components/ComponentePlanes';
+
+import { LandingPage } from './pages/LandingPage';
+
+import { SuscripcionesPage } from './pages/SuscripcionesPage';
+
+import { EmpresaPage } from './pages/EmpresaPage';
+
+import { LegalPage } from './pages/LegalPage';
+
+import { TutorialesPage } from './pages/TutorialesPage';
+
+import { ForoPage } from './pages/ForoPage';
+
+import { ActualizacionesPage } from './pages/ActualizacionesPage';
+
+import { EquipoPage } from './pages/EquipoPage';
+
+import { RegistroPage } from './pages/RegistroPage';
+
+import { LoginPage } from './pages/LoginPage';
+
+
+
+// ==========================================
+
+// COMPONENTES PRIVADOS
+
+// ==========================================
+
+import { DashboardEmprendedor } from './pages/DashboardEmprendedor';
+
+import { LibroMayor } from './components/emprendedor/LibroMayor';
+
+import { CalculoFiscal } from './components/emprendedor/CalculoFiscal';
+
+import { MotorAuditoria } from './components/emprendedor/MotorAuditoria';
+
+import { PerfilFiscal } from './components/emprendedor/PerfilFiscal';
+
+import { SoporteTickets } from './components/emprendedor/SoporteTickets';
+
+import { SalasAsesoria } from './components/emprendedor/SalasAsesoria';
+
+import { BaseDocumental } from './components/emprendedor/BaseDocumental';
+
+import { Notificaciones } from './components/emprendedor/Notificaciones';
+
+
+
+import { DashboardAdmin } from './pages/DashboardAdmin';
+
+import { DirectorioUsuarios } from './components/admin/DirectorioUsuarios';
+
+import { ColaAsesorias } from './components/admin/ColaAsesorias';
+
+import { GestorContenido } from './components/admin/GestorContenido';
+
+import { MonitorPagos } from './components/admin/MonitorPagos';
+
+
+
+// ==========================================
+
+// DATA ESTÁTICA (Bóveda de Conocimiento)
+
+// ==========================================
+
+const articulosAyuda = [
+
+  { id: 1, tipo: 'articulo', titulo: 'Estructura del ISR e IVA en México para negocios ecológicos', img: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&q=80', tag: 'Conceptos Base', desc: 'Conoce los fundamentos algorítmicos fiscales aplicables a tu negocio sostenible y cómo declararlos en el portal del SAT.', contenidoCompleto: (<><p>En México, las microempresas y personas físicas con actividad empresarial deben cumplir con dos impuestos principales: el <strong>Impuesto Sobre la Renta (ISR)</strong> y el <strong>Impuesto al Valor Agregado (IVA)</strong>.</p><br/><h4 style={{color: '#0f172a', marginBottom: '10px'}}>1. El ISR (Impuesto Sobre la Renta)</h4><p>Es un impuesto directo sobre la ganancia obtenida. Es decir, al total de tus ingresos por ventas le vas a restar los gastos que sean estrictamente indispensables para tu negocio ecológico (como compra de materia prima, pago de luz, etc.). A esa diferencia (utilidad) se le aplica una tasa que varía dependiendo de tu régimen.</p><ul><li><strong>Régimen Simplificado de Confianza (RESICO):</strong> Si eres persona física y tus ingresos anuales no superan los 3.5 millones de pesos, las tasas del ISR son bajísimas, variando entre el 1% y el 2.5% directo sobre tus ingresos (sin deducciones). Es ideal para emprendedores.</li><li><strong>Actividad Empresarial:</strong> Si superas ese límite o eres persona moral, pagarás un porcentaje que va hasta el 30% sobre tus ganancias netas.</li></ul><br/><h4 style={{color: '#0f172a', marginBottom: '10px'}}>2. El IVA (Impuesto al Valor Agregado)</h4><p>A diferencia del ISR, el IVA es un impuesto indirecto del 16% que tú no pagas de tu bolsa, sino que se lo cobras a tu cliente final, y luego se lo entregas al SAT. Si compraste insumos, también pagaste IVA. Al final del mes, haces una resta: <em>IVA que le cobraste a clientes - IVA que tú pagaste a proveedores = IVA a pagar al SAT</em>.</p><br/><div style={{ backgroundColor: '#d1fae5', padding: '15px', borderRadius: '10px', borderLeft: '4px solid #059669' }}><strong style={{color: '#065f46'}}>Recomendación EcoLedger:</strong> Solicita SIEMPRE factura (CFDI 4.0) de tus compras. Si no tienes la factura, el SAT considerará que no gastaste nada, y te cobrará impuestos sobre el 100% del dinero que entró a tu cuenta bancaria.</div></>) },
+
+  { id: 2, tipo: 'articulo', titulo: 'Clasificación: Gasto Operativo vs Inversión Verde', img: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=500&q=80', tag: 'Telemetría', desc: 'Aprende a categorizar tus salidas de capital de manera inteligente para maximizar beneficios contables.', contenidoCompleto: (<><p>Saber clasificar tu dinero es la base de unas finanzas sanas. No todo el dinero que sale de tu negocio es igual a los ojos de la autoridad fiscal ni de la salud de tu empresa.</p><br/><h4 style={{color: '#0f172a', marginBottom: '10px'}}>Gasto Operativo (OPEX)</h4><p>Son los costos recurrentes para que el negocio funcione día a día. Se deducen inmediatamente en el mes que se pagan. Ejemplos:</p><ul><li>Pago de salarios.</li><li>Compra de materia prima perecedera o empaques biodegradables.</li><li>Pago de luz, internet o servidor.</li></ul><br/><h4 style={{color: '#0f172a', marginBottom: '10px'}}>Inversión Verde (CAPEX)</h4><p>Son compras de activos que darán beneficios a largo plazo, especialmente equipo tecnológico o ecológico. En contabilidad, esto no se deduce de golpe, sino que se <em>deprecia</em> (se deduce un porcentaje cada año).</p><ul><li>Paneles solares o baterías (tienen beneficios fiscales acelerados en México, permitiendo deducir hasta el 100% en un solo ejercicio para energías renovables).</li><li>Maquinaria industrial o vehículos híbridos/eléctricos.</li><li>Computadoras o infraestructura de red.</li></ul></>) },
+
+  { id: 3, tipo: 'articulo', titulo: 'Validación de Deducciones Autorizadas', img: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=500&q=80', tag: 'Avanzado', desc: 'Guía técnica para solicitar facturas CFDI 4.0 y validar que tus nodos de gasto sean estrictamente indispensables.', contenidoCompleto: (<><p>Para que un gasto disminuya tus impuestos, el SAT exige que cumpla con reglas estrictas. No basta con el ticket de compra; necesitas una factura válida.</p><br/><h4 style={{color: '#0f172a', marginBottom: '10px'}}>Reglas de Oro para Deducir:</h4><ol><li><strong>CFDI 4.0:</strong> Pide factura de todo a nombre de tu negocio (RFC exacto, Nombre exacto, Código Postal exacto).</li><li><strong>Estrictamente indispensable:</strong> Solo puedes deducir lo que necesitas para tu negocio. Si tienes una cafetería ecológica, puedes deducir granos de café; no puedes deducir tu despensa personal del supermercado.</li><li><strong>Método de pago:</strong> Si el gasto supera los $2,000 pesos MXN, ¡JAMÁS LO PAGUES EN EFECTIVO! Debe pagarse con tarjeta (débito/crédito), transferencia bancaria SPEI o cheque nominativo. Si lo pagas en efectivo, pierdes el derecho a deducirlo. (Nota: Para gasolina, el pago siempre debe ser electrónico, incluso si es menor a $2,000).</li><li><strong>Uso de CFDI:</strong> Asegúrate de que el proveedor ponga el uso correcto (ej. "G03 - Gastos en general" o "I04 - Equipo de computo").</li></ol></>) },
+
+  { id: 7, tipo: 'articulo', titulo: 'Implementando una política "Paperless" real', img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80', tag: 'Ecología', desc: 'Cómo digitalizar completamente la administración de tu microempresa usando EcoLedger para reducir tu huella de carbono.', contenidoCompleto: (<><p>Adoptar una política Paperless no solo salva árboles, sino que optimiza drásticamente la velocidad operativa de tu negocio.</p><br/><h4 style={{color: '#0f172a', marginBottom: '10px'}}>Pasos para la Transición:</h4><ul><li><strong>Rechaza el Ticket Físico:</strong> Pide a tus proveedores que envíen las facturas en formato XML y PDF directamente a tu correo electrónico.</li><li><strong>Almacenamiento en Nube:</strong> Utiliza el Centro de Bóveda de EcoLedger para subir todos tus comprobantes. La nube es redundante y segura.</li><li><strong>Firma Electrónica:</strong> Usa la e.firma del SAT para rubricar contratos digitales. Tienen la misma validez legal que una firma autógrafa en papel.</li><li><strong>Reportes Digitales:</strong> En lugar de imprimir libros mayores, exporta los CSV desde tu panel de telemetría y compártelos mediante enlaces seguros o analízalos en pantalla.</li></ul></>) }
+
+];
+
+
+
+const videosAyuda = [
+
+  { id: 4, tipo: 'video', titulo: 'Guía: Implementación del Libro Mayor', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&q=80', tag: 'Tutoriales', duracion: '11:42', url: 'https://www.youtube.com/embed/hCBdFGsltTs?autoplay=1' }, 
+
+  { id: 5, tipo: 'video', titulo: 'Generación de Reportes de Flujo', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80', tag: 'Tutoriales', duracion: '14:26', url: 'https://www.youtube.com/embed/V4js4gXsnl8?autoplay=1' },
+
+  { id: 6, tipo: 'video', titulo: 'Sincronización para Declaración Anual', img: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=500&q=80', tag: 'Tutoriales', duracion: '24:05', url: 'https://www.youtube.com/embed/ldvKl7uzmv8?autoplay=1' }
+
+];
+
+
+
+// ==========================================
+
+// APLICACIÓN PRINCIPAL
+
+// ==========================================
+
+function App() {
+
+  const [vista, setVista] = useState('landing'); 
+
+  const [tabActiva, setTabActiva] = useState('dashboard');
+
+  const [tabAsesoria, setTabAsesoria] = useState('calendario'); 
+
+
+
+  // --- ESTADOS GLOBALES IMPORTADOS ---
+
+  const { usuarioReal, setUsuarioReal, manejarLogin, cerrarSesion } = useAuth();
+
+  const { movimientos, asesorias, setAsesorias, listaUsuarios, cargarDatos, guardarRegistroBD, borrarRegistroBD } = useData();
+
+
+
+  // --- ESTADOS DE GESTIÓN ADMINISTRATIVA (CRM) ---
+
+  const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
+
+  const [notaInternaAdmin, setNotaInternaAdmin] = useState('');
+
+
+
+  // Lógica de aislamiento de salas para comunicación segura (WebRTC y Sockets)
+
+  // MODIFICACIÓN: Si estamos en modo "Comunicación Global" fuerza una sala maestra de prueba
+
+  const salaIdDinamica = tabActiva === 'admin_comunicacion' 
+
+      ? 'sala_general_test' 
+
+      : (usuarioReal?.rol === 'admin' && usuarioSeleccionado 
+
+          ? `sala_privada_${usuarioSeleccionado.id_usuario}` 
+
+          : `sala_privada_${usuarioReal?.id_usuario || 'test'}`);
+
+
+
+  // --- HOOKS CUSTOM IMPORTADOS ---
+
+  const { chatMensajes, nuevoMensaje, setNuevoMensaje, enviarMensajeChatReal, chatEndRef } = useSockets(tabAsesoria, usuarioReal, salaIdDinamica);
+
+  const { videoWebcamLocalRef, videoRemotoRef, hayVideoRemoto, microfonoActivado, camaraActivada, toggleMicrofono, toggleCamara } = useWebRTC(tabAsesoria, usuarioReal, salaIdDinamica);
+
+
+
+  // --- ESTADOS DE LA VISTA PRINCIPAL ---
+
+  const [planPreseleccionado, setPlanPreseleccionado] = useState('Gratuito');
+
+  const [formLogin, setFormLogin] = useState({ correo: '', contrasena: '', rol: 'emprendedor', token2FA: '' });
+
+  const [formRegistro, setFormRegistro] = useState({ nombre: '', correo: '', telefono: '', rfc: '', contrasena: '', confirmar: '', tipo_negocio: 'Física' });
+
+  
+
+  // ESTADOS DE LOS MODALES
+
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
+
+  const [articuloActivo, setArticuloActivo] = useState(null); 
+
+  const [videoActivo, setVideoActivo] = useState(null); 
+
+  
+
+  const [mostrarPasarela, setMostrarPasarela] = useState(false);
+
+  const [datosPago, setDatosPago] = useState({ numero: '', nombre: '', vencimiento: '', cvv: '' });
+
+  const [estadoPago, setEstadoPago] = useState('espera'); // 'espera', 'cargando', 'exito'
+
+
+
+  const [nuevoMovimiento, setNuevoMovimiento] = useState({
+
+    tipo: 'Ingreso', monto: '', descripcion: '', categoria: 'Ventas', metodo_de_pago: 'Transferencia'
+
+  });
+
+
+
+  const [filtroMes, setFiltroMes] = useState('Todos');
+
+  const [formAsesoria, setFormAsesoria] = useState({ fecha: '', hora: '', notas: '' });
+
+  const [fechaSoporte, setFechaSoporte] = useState('');
+
+  const [horaSoporte, setHoraSoporte] = useState('');
+
+
+
+  const [formSoporte, setFormSoporte] = useState({ tema: '', descripcion: '' });
+
+  const [ticketsSoporte, setTicketsSoporte] = useState([]);
+
+  const [alertasSistema, setAlertasSistema] = useState([]);
+
+
+
+  const [perfilFiscal, setPerfilFiscal] = useState({
+
+    rfc: '', regimen: 'RESICO', certificado: 'Pendiente_de_carga', notificaciones: true
+
+  });
+
+
+
+  const hoyStr = new Date().toISOString().split('T')[0];
+
+
+
+  // ==========================================
+
+  // EFECTOS DE SINCRONIZACIÓN INICIAL
+
+  // ==========================================
+
+  useEffect(() => {
+
+    if (vista === 'dashboard' && usuarioReal) {
+
+      cargarDatos();
+
+    }
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+
+  }, [vista, tabActiva, usuarioReal]); 
+
+
+
+  const movimientosFiltrados = useMemo(() => {
+
+      if (filtroMes === 'Todos') return movimientos;
+
+      return movimientos.filter(m => {
+
+          const mesMovimiento = new Date(m.fecha).getMonth() + 1; 
+
+          return mesMovimiento === parseInt(filtroMes);
+
+      });
+
+  }, [movimientos, filtroMes]);
+
+
+
+  const ingresosTotales = useMemo(() => movimientosFiltrados.filter(m => m.tipo_movimiento === 'Ingreso' || m.tipo === 'Ingreso').reduce((sum, m) => sum + Number(m.monto), 0), [movimientosFiltrados]);
+
+  const gastosTotales = useMemo(() => movimientosFiltrados.filter(m => m.tipo_movimiento === 'Gasto' || m.tipo === 'Gasto').reduce((sum, m) => sum + Number(m.monto), 0), [movimientosFiltrados]);
+
+  const balanceNeto = ingresosTotales - gastosTotales;
+
+
+
+  const datosGraficaDashboard = [
+
+    { mes: 'Ene', ingresos: 0, gastos: 0 },
+
+    { mes: 'Feb', ingresos: 0, gastos: 0 },
+
+    { mes: 'Mar', ingresos: 0, gastos: 0 },
+
+    { mes: 'Abr', ingresos: 0, gastos: 0 },
+
+    { mes: 'May', ingresos: ingresosTotales, gastos: gastosTotales }, 
+
+  ];
+
+
+
+  const calcularImpuestosRESICO = () => {
+
+    let tasaISR = 0.01; 
+
+    if (ingresosTotales > 25000 && ingresosTotales <= 50000) tasaISR = 0.011;
+
+    else if (ingresosTotales > 50000 && ingresosTotales <= 83333) tasaISR = 0.015;
+
+    else if (ingresosTotales > 83333 && ingresosTotales <= 208333) tasaISR = 0.02;
+
+    else if (ingresosTotales > 208333) tasaISR = 0.025;
+
+
+
+    const isrEstimado = ingresosTotales * tasaISR;
+
+    const ivaCobrado = (ingresosTotales * 0.8) * 0.16;
+
+    const ivaPagado = (gastosTotales * 0.8) * 0.16;
+
+    const ivaAPagar = ivaCobrado - ivaPagado > 0 ? ivaCobrado - ivaPagado : 0;
+
+
+
+    return {
+
+      ingresosBrutos: ingresosTotales,
+
+      tasaAplicable: (tasaISR * 100).toFixed(2) + '%',
+
+      isrEstimado: isrEstimado,
+
+      ivaCobrado: ivaCobrado,
+
+      ivaPagado: ivaPagado,
+
+      ivaAPagar: ivaAPagar,
+
+      totalImpuestos: isrEstimado + ivaAPagar
+
+    };
+
+  };
+
+
+
+  const impuestosEstimados = calcularImpuestosRESICO();
+
+
+
+  // ==========================================
+
+  // FUNCIONES DE BACKEND PARA EL ADMIN (100% REAL)
+
+  // ==========================================
+
+  const guardarNotaInterna = async () => {
+
+    try {
+
+      await fetch(`http://localhost:3000/api/usuarios/${usuarioSeleccionado.id_usuario}/notas`, {
+
+        method: 'PUT',
+
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('ecoLedger_token')}` },
+
+        body: JSON.stringify({ notas: notaInternaAdmin })
+
+      });
+
+      alert("Nota interna encriptada y guardada exitosamente.");
+
+    } catch (error) { 
+
+      console.error("Error detectado:", error); 
+
+      alert("Algún error..."); 
+
+    }
+
+  };
+
+
+
+  const suspenderCuenta = async () => {
+
+    if(window.confirm(`¿Estás seguro de suspender la cuenta de ${usuarioSeleccionado.nombre_completo}? No podrá iniciar sesión.`)) {
+
+      try {
+
+        await fetch(`http://localhost:3000/api/usuarios/${usuarioSeleccionado.id_usuario}/estado`, {
+
+          method: 'PUT',
+
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('ecoLedger_token')}` },
+
+          body: JSON.stringify({ estado: 'Suspendida' })
+
+        });
+
+        alert("Cuenta suspendida. El usuario ha sido bloqueado del sistema.");
+
+        setUsuarioSeleccionado(null);
+
+        cargarDatos();
+
+      } catch (error) { 
+
+        console.error("Error detectado:", error); 
+
+        alert("Error de conexión."); 
+
+      }
+
+    }
+
+  };
+
+
+
+  // ==========================================
+
+  // MANEJADORES DE EVENTOS
+
+  // ==========================================
+
+  const manejarRegistroWrapper = async () => {
+
+    if (!formRegistro.nombre || !formRegistro.correo || !formRegistro.contrasena) return alert("Fallo de validación: Datos incompletos.");
+
+    if (formRegistro.contrasena !== formRegistro.confirmar) return alert("Error: Las contraseñas no coinciden.");
+
+    
+
+    if (planPreseleccionado === 'Premium') {
+
+      setMostrarPasarela(true);
+
+      return;
+
+    }
+
+
+
+    try {
+
+      const response = await fetch('http://localhost:3000/api/registro', {
+
+        method: 'POST',
+
+        headers: { 'Content-Type': 'application/json' },
+
+        body: JSON.stringify({
+
+          nombre_completo: formRegistro.nombre,
+
+          correo_electronico: formRegistro.correo,
+
+          contrasena: formRegistro.contrasena,
+
+          suscripcion: 'Gratuito'
+
+        })
+
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) return alert(data.error || "Error al registrar en BD.");
+
+
+
+      localStorage.setItem('ecoLedger_token', data.token);
+
+      setUsuarioReal(data.usuario);
+
+      setFormRegistro({ nombre: '', correo: '', telefono: '', rfc: '', contrasena: '', confirmar: '', tipo_negocio: 'Física' });
+
+      setVista('dashboard');
+
+      setTabActiva('dashboard');
+
+      alert(`¡Cuenta creada y almacenada en PostgreSQL!`);
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert("Fallo de red al intentar registrar.");
+
+    }
+
+  };
+
+
+
+  const iniciarPagoModal = (planElegido) => {
+
+    if (planElegido === 'Gratuito') {
+
+      if(window.confirm("¿Estás seguro que deseas cancelar tu suscripción Premium? Perderás acceso a las auditorías complejas, descarga CSV y asesorías en vivo. El cambio se aplicará al final de tu ciclo de facturación actual.")) {
+
+        setUsuarioReal({ ...usuarioReal, suscripcion: 'Gratuito' });
+
+        alert("Suscripción cancelada. Has regresado al Plan Gratuito.");
+
+      }
+
+      return;
+
+    }
+
+    setEstadoPago('espera');
+
+    setMostrarPasarela(true);
+
+  };
+
+
+
+  const procesarPagoSimulado = async () => {
+
+    if(!datosPago.numero || !datosPago.nombre || !datosPago.vencimiento || !datosPago.cvv) {
+
+      return alert("Por favor llena todos los datos de la tarjeta.");
+
+    }
+
+    
+
+    setEstadoPago('cargando');
+
+    
+
+    setTimeout(async () => {
+
+      setEstadoPago('exito');
+
+      setTimeout(async () => {
+
+        setMostrarPasarela(false);
+
+        setEstadoPago('espera');
+
+        setDatosPago({ numero: '', nombre: '', vencimiento: '', cvv: '' });
+
+        
+
+        if (!usuarioReal) {
+
+          try {
+
+            const response = await fetch('http://localhost:3000/api/registro', {
+
+              method: 'POST',
+
+              headers: { 'Content-Type': 'application/json' },
+
+              body: JSON.stringify({
+
+                nombre_completo: formRegistro.nombre,
+
+                correo_electronico: formRegistro.correo,
+
+                contrasena: formRegistro.contrasena,
+
+                suscripcion: 'Premium' 
+
+              })
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) return alert(data.error || "Error al registrar en BD.");
+
+
+
+            localStorage.setItem('ecoLedger_token', data.token);
+
+            setUsuarioReal(data.usuario);
+
+            setFormRegistro({ nombre: '', correo: '', telefono: '', rfc: '', contrasena: '', confirmar: '', tipo_negocio: 'Física' });
+
+            setVista('dashboard');
+
+            setTabActiva('dashboard');
+
+            alert("¡Pago aprobado! Registro exitoso con Plan Premium almacenado en BD.");
+
+          } catch (e) {
+
+             console.error(e);
+
+             alert("Error de red.");
+
+          }
+
+        } else {
+
+          setUsuarioReal({ ...usuarioReal, suscripcion: 'Premium' });
+
+          alert("¡Pago aprobado! Tu cuenta ahora es Premium.");
+
+        }
+
+      }, 2000);
+
+    }, 2500);
+
+  };
+
+
+
+  const descargarDocumentoOficial = () => {
+
+    if (!usuarioReal) return;
+
+    if (usuarioReal.suscripcion === 'Gratuito') {
+
+      return alert("Funcionalidad bloqueada. Para exportar tus reportes y libros mayores a un archivo Excel/CSV requieres Contabilidad Avanzada. Por favor, actualiza al Plan Premium.");
+
+    }
+
+    try {
+
+      const encabezados = "ID,Fecha,Descripcion,Categoria,Metodo_Pago,Tipo,Monto\n";
+
+      const filas = movimientos.map(m => `${m.id_movimiento},${String(m.fecha).split('T')[0]},"${m.descripcion}",${m.categoria},${m.metodo_de_pago || 'N/A'},${m.tipo || m.tipo_movimiento},${m.monto}`).join("\n");
+
+      const blob = new Blob([encabezados + filas], { type: 'text/csv;charset=utf-8;' });
+
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+
+      link.href = url;
+
+      link.download = `Reporte_EcoLedger_LibroMayor_${new Date().toISOString().split('T')[0]}.csv`;
+
+      document.body.appendChild(link); link.click(); document.body.removeChild(link); window.URL.revokeObjectURL(url);
+
+    } catch (error) {
+
+      console.error("Error al generar CSV:", error);
+
+      alert("Hubo un error al compilar el documento fiscal.");
+
+    }
+
+  };
+
+
+
+  const enviarTicketSoporte = () => {
+
+    if (!formSoporte.tema || !formSoporte.descripcion) return alert("Por favor completa el tema y describe detalladamente tu problema o duda.");
+
+    let asignadoA = "Equipo General";
+
+    if (formSoporte.tema === 'Pagos') asignadoA = "Anette Virginia González González";
+
+    else if (formSoporte.tema === 'Sistemas') asignadoA = "Briza Martínez Hernández";
+
+    else if (formSoporte.tema === 'Auditoria') asignadoA = "José Miguel Peña Ortiz";
+
+    else if (formSoporte.tema === 'Fiscal') asignadoA = "Eliu Alejandro Salero Enríquez";
+
+
+
+    setTicketsSoporte([{ id: Date.now(), tema: formSoporte.tema, desc: formSoporte.descripcion, asignado: asignadoA, estado: 'Abierto' }, ...ticketsSoporte]);
+
+    setFormSoporte({ tema: '', descripcion: '' });
+
+    alert(`Ticket enviado con éxito.\nEl motor algorítmico lo ha analizado y canalizado directamente al escritorio de: ${asignadoA}`);
+
+  };
+
+
+
+  const ejecutarAuditoria = () => {
+
+    const alertas = [];
+
+    if (gastosTotales > ingresosTotales) alertas.push({ tipo: 'Peligro', msj: 'Tus salidas operativas superan tus ingresos. Riesgo de discrepancia fiscal y quiebre de liquidez operativo.'});
+
+    if (movimientos.filter(m => (m.tipo === 'Gasto' || m.tipo_movimiento === 'Gasto') && m.categoria === 'Otros').length > 0) alertas.push({ tipo: 'Advertencia', msj: `Tienes gastos marcados como "Otros". El SAT podría rechazar estas deducciones si no están justificadas estrictamente para tu actividad.`});
+
+    if (movimientos.filter(m => m.metodo_de_pago === 'Efectivo' && Number(m.monto) > 5000).length > 0) alertas.push({ tipo: 'Peligro', msj: `Detectamos movimientos en efectivo mayores a $5,000. Por regulación fiscal, no son deducibles y pueden activar alarmas antilavado. Evita usar efectivo para montos grandes.`});
+
+    
+
+    const montoMayor = movimientos.reduce((max, m) => Number(m.monto) > max ? Number(m.monto) : max, 0);
+
+    if (montoMayor > 10000) alertas.push({ tipo: 'Informativo', msj: `Detectamos un movimiento inusual alto ($${montoMayor.toLocaleString()}). Asegúrate de resguardar el archivo XML (CFDI 4.0) y el comprobante bancario SPEI de este importe para auditorías externas.`});
+
+    if (perfilFiscal.regimen === 'RESICO' && ingresosTotales > 3500000) alertas.push({ tipo: 'Peligro', msj: `Tus ingresos anualizados están proyectados a superar el límite de $3.5 millones de MXN del régimen RESICO. Prepárate para migrar al Régimen de Actividad Empresarial General.`});
+
+
+
+    return alertas;
+
+  };
+
+
+
+  const procesarAlerta = (id) => {
+
+    setAlertasSistema(alertasSistema.filter(alerta => alerta.id !== id));
+
+    alert("Datos procesados. La alerta fiscal ha sido firmada electrónicamente y archivada en tu registro histórico de cumplimiento.");
+
+  };
+
+
+
+  const guardarAsientoWrapper = () => {
+
+    guardarRegistroBD(nuevoMovimiento);
+
+    setMostrarFormulario(false);
+
+    setNuevoMovimiento({ tipo: 'Ingreso', monto: '', descripcion: '', categoria: 'Ventas', metodo_de_pago: 'Transferencia' });
+
+  };
+
+
+
+  const actualizarEstadoTicket = (idAsesoria, nuevoEstado) => {
+
+    setAsesorias(asesorias.map(cita => cita.id_asesoria === idAsesoria ? { ...cita, estado: nuevoEstado } : cita));
+
+    alert(`Operación exitosa. La cita ha sido marcada como: ${nuevoEstado}.`);
+
+  };
+
+
+
+  const agendarAsesoriaWrapper = async () => {
+
+    if (!formAsesoria.fecha || !formAsesoria.hora) return alert("Advertencia: El cronograma requiere fecha y hora estrictamente.");
+
+    if (!usuarioReal) return alert("Error Crítico: No se detecta un token de usuario autenticado.");
+
+    
+
+    try {
+
+      const response = await fetch('http://localhost:3000/api/asesorias', {
+
+        method: 'POST',
+
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('ecoLedger_token')}` },
+
+        body: JSON.stringify({ id_usuario: usuarioReal.id_usuario, fecha_hora: `${formAsesoria.fecha}T${formAsesoria.hora}:00`, notas_recomendaciones: formAsesoria.notas })
+
+      });
+
+      if(response.ok){
+
+         alert("Petición de asesoría inyectada en la cola con éxito.");
+
+         cargarDatos();
+
+      } else {
+
+         throw new Error("API Falló");
+
+      }
+
+    } catch (error) { 
+
+      console.warn("Fallo la API de agenda, usando almacenamiento local:", error);
+
+      const nuevaCita = { id_asesoria: Date.now(), fecha_hora: `${formAsesoria.fecha}T${formAsesoria.hora}:00`, notas: formAsesoria.notas, estado: 'PENDIENTE', cliente_nombre: usuarioReal.nombre_completo };
+
+      setAsesorias([nuevaCita, ...asesorias]);
+
+      alert("Cita agendada exitosamente en el cronograma local.");
+
+    }
+
+    setFormAsesoria({ fecha: '', hora: '', notas: '' });
+
+  };
+
+
+
+  const manejarCambioDeFecha = (evento, setterDeFecha) => {
+
+    const valorFecha = evento.target.value;
+
+    if (!valorFecha) return setterDeFecha('');
+
+    const [anio, mes, dia] = valorFecha.split('-');
+
+    const fechaEvaluada = new Date(anio, mes - 1, dia);
+
+    const diaDeLaSemana = fechaEvaluada.getDay();
+
+    if (diaDeLaSemana === 0 || diaDeLaSemana === 6) {
+
+      alert("Violación de política operativa: El sistema restringe la programación de videollamadas a días hábiles (Lunes a Viernes).");
+
+      setterDeFecha('');
+
+    } else { setterDeFecha(valorFecha); }
+
+  };
+
+
+
+  // ==========================================
+
+  // RENDERIZADO DEL ENRUTADOR (VISTAS PÚBLICAS)
+
+  // ==========================================
+
+  if (vista === 'landing') return <LandingPage setVista={setVista} />;
+
+  if (vista === 'suscripciones') return <SuscripcionesPage setVista={setVista} usuarioReal={usuarioReal} iniciarPagoModal={iniciarPagoModal} setPlanPreseleccionado={setPlanPreseleccionado} />;
+
+  if (vista === 'empresa') return <EmpresaPage setVista={setVista} />;
+
+  if (vista === 'legal') return <LegalPage setVista={setVista} />;
+
+  if (vista === 'tutoriales') return <TutorialesPage setVista={setVista} videosAyuda={videosAyuda} videoActivo={videoActivo} setVideoActivo={setVideoActivo} />;
+
+  if (vista === 'foro') return <ForoPage setVista={setVista} />;
+
+  if (vista === 'actualizaciones') return <ActualizacionesPage setVista={setVista} />;
+
+  if (vista === 'soporte' || vista === 'contador') return <EquipoPage setVista={setVista} fechaSoporte={fechaSoporte} setFechaSoporte={setFechaSoporte} horaSoporte={horaSoporte} setHoraSoporte={setHoraSoporte} manejarCambioDeFecha={manejarCambioDeFecha} hoyStr={hoyStr} />;
+
+  if (vista === 'registro') return <RegistroPage setVista={setVista} formRegistro={formRegistro} setFormRegistro={setFormRegistro} manejarRegistro={manejarRegistroWrapper} planPreseleccionado={planPreseleccionado} mostrarPasarela={mostrarPasarela} setMostrarPasarela={setMostrarPasarela} estadoPago={estadoPago} datosPago={datosPago} setDatosPago={setDatosPago} procesarPagoSimulado={procesarPagoSimulado} />;
+
+  if (vista === 'login') return <LoginPage setVista={setVista} formLogin={formLogin} setFormLogin={setFormLogin} manejarLogin={() => manejarLogin(formLogin, setVista, setTabActiva)} />;
+
+
+
+  // ==========================================
+
+  // RENDERIZADO DEL DASHBOARD PRIVADO
+
+  // ==========================================
+
+  return (
+
+    <div style={css.app}>
+
+      
+
+      {/* SIDEBAR NAVEGACIÓN */}
+
+      <div style={css.sidebar}>
+
+        <div style={{ marginBottom: '40px' }}>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+
+            <div style={{ backgroundColor: '#059669', color: '#fff', width: '28px', height: '28px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', fontWeight: 'bold' }}>E</div>
+
+            <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#fff', letterSpacing: '0.5px' }}>EcoLedger</h2>
+
+          </div>
+
+          <span style={{ fontSize: '13px', color: '#94a3b8', display: 'block', paddingBottom: '10px', borderBottom: '1px solid #334155' }}>
+
+            Operador de Terminal: <span style={{color: '#f8fafc', fontWeight: 'bold'}}>{usuarioReal?.nombre_completo || 'SysAdmin'}</span>
+
+            <br/>
+
+            <span style={{ color: usuarioReal?.suscripcion === 'Premium' ? '#fbbf24' : '#10b981', fontSize: '11px', textTransform: 'uppercase', fontWeight: 'bold', display: 'inline-block', marginTop: '4px' }}>
+
+              {usuarioReal?.rol === 'admin' ? 'Equipo Administrador (Nivel 5)' : `Plan de Red: ${usuarioReal?.suscripcion || 'Gratuito'}`}
+
+            </span>
+
+          </span>
+
+        </div>
+
+        
+
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, flex: 1, overflowY: 'auto' }}>
+
+          {usuarioReal?.rol === 'admin' ? (
+
+            <>
+
+              <li style={css.menuItem(tabActiva === 'admin_dashboard')} onClick={() => setTabActiva('admin_dashboard')}>{Iconos.Dashboard} Telemetría Global</li>
+
+              
+
+              <li style={css.menuItem(tabActiva === 'admin_usuarios')} onClick={() => { setTabActiva('admin_usuarios'); setUsuarioSeleccionado(null); }}>
+
+                {Iconos.Usuarios} Gestionar Clientes
+
+              </li>
+
+
+
+              <li style={css.menuItem(tabActiva === 'admin_asesorias')} onClick={() => setTabActiva('admin_asesorias')}>{Iconos.Video} Pila de Asesorías</li>
+
+              
+
+              {/* NUEVO: ACCESO DIRECTO EN CALIENTE */}
+
+              <li style={css.menuItem(tabActiva === 'admin_comunicacion')} onClick={() => setTabActiva('admin_comunicacion')}>{Iconos.Chat} Salas de Comunicación</li>
+
+
+
+              <li style={css.menuItem(tabActiva === 'admin_contenido')} onClick={() => setTabActiva('admin_contenido')}>{Iconos.Contenido} Desplegar Contenido</li>
+
+              <li style={css.menuItem(tabActiva === 'admin_pagos')} onClick={() => setTabActiva('admin_pagos')}>{Iconos.Pagos} Flujos de Suscripción</li>
+
+            </>
+
+          ) : (
+
+            <>
+
+              <li style={css.menuItem(tabActiva === 'dashboard')} onClick={() => setTabActiva('dashboard')}>{Iconos.Dashboard} Panel Analítico</li>
+
+              <li style={css.menuItem(tabActiva === 'movimientos')} onClick={() => setTabActiva('movimientos')}>{Iconos.Caja} Libro Mayor (CRUD)</li>
+
+              <li style={css.menuItem(tabActiva === 'auditorias')} onClick={() => setTabActiva('auditorias')}>{usuarioReal?.suscripcion === 'Gratuito' ? Iconos.Lock : Iconos.Auditoria} Motor de Auditoría</li>
+
+              <li style={css.menuItem(tabActiva === 'calculo_fiscal')} onClick={() => setTabActiva('calculo_fiscal')}>{usuarioReal?.suscripcion === 'Gratuito' ? Iconos.Lock : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="18"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="8" y1="18" x2="8" y2="18"/></svg>} Simulador Fiscal SAT</li>
+
+              <li style={css.menuItem(tabActiva === 'soporte_fiscal')} onClick={() => setTabActiva('soporte_fiscal')}>{usuarioReal?.suscripcion === 'Gratuito' ? Iconos.Lock : Iconos.Ayuda} Tickets a Auditores</li>
+
+              <li style={css.menuItem(tabActiva === 'asesorias')} onClick={() => setTabActiva('asesorias')}>{Iconos.Asesorias} Salas de Comunicación</li>
+
+              <li style={css.menuItem(tabActiva === 'suscripciones')} onClick={() => setTabActiva('suscripciones')}>{Iconos.Estrella} Gestor de Plan</li>
+
+              <li style={css.menuItem(tabActiva === 'centro_ayuda')} onClick={() => setTabActiva('centro_ayuda')}>{Iconos.Contenido} Base Documental</li>
+
+              <li style={css.menuItem(tabActiva === 'perfil')} onClick={() => setTabActiva('perfil')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Perfil y Configuración</li>
+
+              <li style={css.menuItem(tabActiva === 'recordatorios')} onClick={() => setTabActiva('recordatorios')}>{Iconos.Campana} Cola de Alertas {alertasSistema.length > 0 && <span style={{backgroundColor: '#ef4444', color: '#fff', borderRadius: '50%', padding: '2px 6px', fontSize: '10px'}}>{alertasSistema.length}</span>}</li>
+
+            </>
+
+          )}
+
+        </ul>
+
+
+
+        <button style={{ backgroundColor: 'transparent', color: '#ef4444', border: '1px solid #ef4444', padding: '12px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', transition: 'background-color 0.2s', marginTop: '20px' }} onClick={() => cerrarSesion(setVista)}>
+
+          {Iconos.Salir} Destruir Sesión (Logoff)
+
+        </button>
+
+      </div>
+
+
+
+      <div style={css.contenedor}>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', flexWrap: 'wrap', gap: '20px' }}>
+
+          <div>
+
+            <h1 style={{ margin: '0', fontSize: '28px', color: '#0f172a', fontWeight: '900', letterSpacing: '-0.5px' }}>
+
+              {usuarioReal?.rol === 'admin' ? 'Terminal Nivel 5: Equipo Administrador' : 'Consola Operativa de Microempresa'}
+
+            </h1>
+
+            <p style={{ margin: '5px 0 0 0', color: '#475569', fontSize: '14px', fontWeight: '600' }}>Canal asegurado con cifrado simétrico AES-256. Status BD: ONLINE.</p>
+
+          </div>
+
+          {usuarioReal?.rol !== 'admin' && (
+
+            <div style={{ display: 'flex', gap: '10px' }}>
+
+               <button style={{ ...css.btnSecundario, marginTop: 0, width: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }} onClick={descargarDocumentoOficial}>
+
+                 {usuarioReal.suscripcion === 'Gratuito' ? Iconos.Lock : Iconos.Descarga} Compilar CSV
+
+               </button>
+
+               <button style={{ ...css.btnPrincipal, marginTop: 0, width: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }} onClick={() => setMostrarFormulario(true)}>
+
+                 {Iconos.Plus} Ejecutar Transacción
+
+               </button>
+
+            </div>
+
+          )}
+
+        </div>
+
+        
+
+        {/* ==============================================
+
+            RENDERIZADO DINÁMICO EMPRENDEDOR
+
+        ================================================*/}
+
+        {tabActiva === 'dashboard' && usuarioReal?.rol !== 'admin' && (
+
+          <DashboardEmprendedor 
+
+            balanceNeto={balanceNeto}
+
+            ingresosTotales={ingresosTotales}
+
+            gastosTotales={gastosTotales}
+
+            datosGraficaDashboard={datosGraficaDashboard}
+
+            movimientos={movimientos}
+
+            setTabActiva={setTabActiva}
+
+            borrarRegistroBD={borrarRegistroBD}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'movimientos' && usuarioReal?.rol !== 'admin' && (
+
+          <LibroMayor 
+
+            filtroMes={filtroMes}
+
+            setFiltroMes={setFiltroMes}
+
+            movimientosFiltrados={movimientosFiltrados}
+
+            borrarRegistroBD={borrarRegistroBD}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'calculo_fiscal' && usuarioReal?.rol !== 'admin' && (
+
+          <CalculoFiscal 
+
+            usuarioReal={usuarioReal}
+
+            impuestosEstimados={impuestosEstimados}
+
+            setTabActiva={setTabActiva}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'auditorias' && usuarioReal?.rol !== 'admin' && (
+
+          <MotorAuditoria 
+
+            usuarioReal={usuarioReal}
+
+            setTabActiva={setTabActiva}
+
+            ejecutarAuditoria={ejecutarAuditoria}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'perfil' && usuarioReal?.rol !== 'admin' && (
+
+          <PerfilFiscal 
+
+            perfilFiscal={perfilFiscal}
+
+            setPerfilFiscal={setPerfilFiscal}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'soporte_fiscal' && usuarioReal?.rol !== 'admin' && (
+
+          <SoporteTickets 
+
+            usuarioReal={usuarioReal}
+
+            setTabActiva={setTabActiva}
+
+            formSoporte={formSoporte}
+
+            setFormSoporte={setFormSoporte}
+
+            enviarTicketSoporte={enviarTicketSoporte}
+
+            ticketsSoporte={ticketsSoporte}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'asesorias' && usuarioReal?.rol !== 'admin' && (
+
+          <SalasAsesoria 
+
+            tabAsesoria={tabAsesoria}
+
+            setTabAsesoria={setTabAsesoria}
+
+            usuarioReal={usuarioReal}
+
+            hoyStr={hoyStr}
+
+            formAsesoria={formAsesoria}
+
+            setFormAsesoria={setFormAsesoria}
+
+            manejarCambioDeFecha={manejarCambioDeFecha}
+
+            agendarAsesoriaBD={agendarAsesoriaWrapper}
+
+            asesorias={asesorias}
+
+            chatMensajes={chatMensajes}
+
+            chatEndRef={chatEndRef}
+
+            nuevoMensaje={nuevoMensaje}
+
+            setNuevoMensaje={setNuevoMensaje}
+
+            enviarMensajeChatReal={enviarMensajeChatReal}
+
+            videoRemotoRef={videoRemotoRef}
+
+            hayVideoRemoto={hayVideoRemoto}
+
+            videoWebcamLocalRef={videoWebcamLocalRef}
+
+            camaraActivada={camaraActivada}
+
+            microfonoActivado={microfonoActivado}
+
+            toggleMicrofono={toggleMicrofono}
+
+            toggleCamara={toggleCamara}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'suscripciones' && usuarioReal?.rol !== 'admin' && (
+
+          <div>
+
+            <h2 style={{ fontSize: '28px', color: '#0f172a', marginBottom: '10px', fontWeight: '900' }}>Tu Suscripción Activa en Plataforma: <span style={{color: '#059669', textTransform: 'uppercase'}}>{usuarioReal.suscripcion || 'Gratuito'}</span></h2>
+
+            <p style={{ color: '#475569', marginBottom: '40px', fontWeight: '500' }}>Aquí puedes aplicar un Upgrade a tu instancia para obtener funciones de nivel Premium como exportación en CSV, análisis algorítmico de auditorías y prioridad alta en los sockets de atención.</p>
+
+            <ComponentePlanes modoInterno={true} setVista={setVista} usuarioReal={usuarioReal} iniciarPagoModal={iniciarPagoModal} />
+
+          </div>
+
+        )}
+
+
+
+        {tabActiva === 'centro_ayuda' && usuarioReal?.rol !== 'admin' && (
+
+          <BaseDocumental 
+
+            articulosAyuda={articulosAyuda}
+
+            setArticuloActivo={setArticuloActivo}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'recordatorios' && usuarioReal?.rol !== 'admin' && (
+
+          <Notificaciones 
+
+            alertasSistema={alertasSistema}
+
+            procesarAlerta={procesarAlerta}
+
+          />
+
+        )}
+
+
+
+        {/* ==============================================
+
+            RENDERIZADO DINÁMICO ADMIN
+
+        ================================================*/}
+
+        
+
+        {tabActiva === 'admin_dashboard' && usuarioReal?.rol === 'admin' && (
+
+          <DashboardAdmin />
+
+        )}
+
+
+
+        {tabActiva === 'admin_usuarios' && usuarioReal?.rol === 'admin' && (
+
+          usuarioSeleccionado ? (
+
+            <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
+
+              <button onClick={() => setUsuarioSeleccionado(null)} style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', marginBottom: '20px' }}>← Volver al Directorio</button>
+
+              <h2 style={{ fontSize: '24px', color: '#0f172a', margin: '0 0 20px 0', fontWeight: '900' }}>Expediente CRM: {usuarioSeleccionado.nombre_completo}</h2>
+
+              
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gap: '24px' }}>
+
+                <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0' }}>
+
+                  <p><strong>Email:</strong> {usuarioSeleccionado.correo_electronico}</p>
+
+                  <p><strong>Plan:</strong> {usuarioSeleccionado.plan_suscripcion}</p>
+
+                  <p><strong>Registro:</strong> {usuarioSeleccionado.fecha_registro ? String(usuarioSeleccionado.fecha_registro).split('T')[0] : 'Desconocida'}</p>
+
+                </div>
+
+
+
+                <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0' }}>
+
+                   <h4 style={{ margin: '0 0 15px 0', color: '#0f172a', fontWeight: '900' }}>Próxima Cita Agendada de este Usuario</h4>
+
+                   {asesorias.filter(a => a.id_usuario === usuarioSeleccionado.id_usuario && a.estado === 'ACEPTADA').length > 0 ? (
+
+                      <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', padding: '15px', borderRadius: '8px' }}>
+
+                        <div style={{ fontSize: '14px', color: '#1e3a8a', fontWeight: '900', margin: '5px 0' }}>{String(asesorias.filter(a => a.id_usuario === usuarioSeleccionado.id_usuario && a.estado === 'ACEPTADA')[0].fecha_hora).replace('T', ' ')} hrs</div>
+
+                        <button onClick={() => setTabActiva('asesorias_admin_crm')} style={{ background: '#059669', color: '#fff', width: '100%', margin: '10px 0 0 0', padding: '8px', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}>
+
+                          Iniciar Interfaz WebRTC Privada
+
+                        </button>
+
+                      </div>
+
+                   ) : (
+
+                      <p style={{color: '#94a3b8'}}>El cliente no tiene citas aprobadas pendientes.</p>
+
+                   )}
+
+                </div>
+
+
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+                  <div style={{ backgroundColor: '#fffbeb', borderRadius: '16px', padding: '24px', border: '1px solid #fde68a' }}>
+
+                    <h4 style={{ margin: '0 0 10px 0', color: '#92400e', fontWeight: '900' }}>🕵️ Notas Internas</h4>
+
+                    <textarea value={notaInternaAdmin} onChange={(e) => setNotaInternaAdmin(e.target.value)} style={{ width: '100%', height: '80px', padding: '10px', borderRadius: '8px', border: '1px solid #fcd34d' }} />
+
+                    <button style={{ background: '#d97706', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', marginTop: '10px' }} onClick={guardarNotaInterna}>Guardar Nota</button>
+
+                  </div>
+
+                  <button style={{ background: '#fff1f2', border: '1px solid #fecdd3', padding: '10px', borderRadius: '8px', fontWeight: 'bold', color: '#e11d48', cursor: 'pointer' }} onClick={suspenderCuenta}>⛔ Suspender Cuenta</button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          ) : (
+
+            <DirectorioUsuarios 
+
+              listaUsuarios={listaUsuarios} 
+
+              setUsuarioSeleccionado={setUsuarioSeleccionado} 
+
+            />
+
+          )
+
+        )}
+
+
+
+        {/* CANAL WEBRTC DEL ADMIN PARA EL CLIENTE SELECCIONADO */}
+
+        {tabActiva === 'asesorias_admin_crm' && usuarioReal?.rol === 'admin' && (
+
+           <div>
+
+             <button onClick={() => setTabActiva('admin_usuarios')} style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', marginBottom: '20px' }}>← Cerrar Conexión Segura</button>
+
+             <h2 style={{ fontSize: '24px', color: '#0f172a', margin: '0 0 20px 0', fontWeight: '900' }}>Canal Privado 1-1: {usuarioSeleccionado?.nombre_completo}</h2>
+
+             <SalasAsesoria 
+
+               tabAsesoria={'videollamada'}
+
+               setTabAsesoria={setTabAsesoria}
+
+               usuarioReal={usuarioReal}
+
+               chatMensajes={chatMensajes} chatEndRef={chatEndRef} nuevoMensaje={nuevoMensaje} setNuevoMensaje={setNuevoMensaje} enviarMensajeChatReal={enviarMensajeChatReal}
+
+               videoRemotoRef={videoRemotoRef} hayVideoRemoto={hayVideoRemoto} videoWebcamLocalRef={videoWebcamLocalRef}
+
+               camaraActivada={camaraActivada} microfonoActivado={microfonoActivado} toggleMicrofono={toggleMicrofono} toggleCamara={toggleCamara}
+
+             />
+
+           </div>
+
+        )}
+
+
+
+        {tabActiva === 'admin_asesorias' && usuarioReal?.rol === 'admin' && (
+
+          <ColaAsesorias 
+
+            asesorias={asesorias}
+
+            actualizarEstadoTicket={actualizarEstadoTicket}
+
+          />
+
+        )}
+
+
+
+        {tabActiva === 'admin_contenido' && usuarioReal?.rol === 'admin' && (
+
+          <GestorContenido articulosAyuda={articulosAyuda} />
+
+        )}
+
+
+
+        {tabActiva === 'admin_pagos' && usuarioReal?.rol === 'admin' && (
+
+          <MonitorPagos />
+
+        )}
+
+
+
+        {/* NUEVA VISTA: PRUEBAS EN CALIENTE PARA EL ADMINISTRADOR */}
+
+        {tabActiva === 'admin_comunicacion' && usuarioReal?.rol === 'admin' && (
+
+           <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
+
+             <h2 style={{ fontSize: '24px', color: '#0f172a', margin: '0 0 10px 0', fontWeight: '900' }}>Canal de Comunicación Global (Modo "En Caliente")</h2>
+
+             <p style={{ color: '#475569', marginBottom: '25px', fontWeight: '500' }}>
+
+                Entorno de pruebas y conexión directa sin necesidad de cita. Accediendo a esta vista te conectarás al canal maestro donde puedes interceptar peticiones de emprendedores al instante.
+
+             </p>
+
+             <div style={{ backgroundColor: '#fff', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)', border: '1px solid #cbd5e1' }}>
+
+               <SalasAsesoria 
+
+                 tabAsesoria={tabAsesoria}
+
+                 setTabAsesoria={setTabAsesoria}
+
+                 usuarioReal={usuarioReal}
+
+                 hoyStr={hoyStr}
+
+                 formAsesoria={formAsesoria}
+
+                 setFormAsesoria={setFormAsesoria}
+
+                 manejarCambioDeFecha={manejarCambioDeFecha}
+
+                 agendarAsesoriaBD={agendarAsesoriaWrapper}
+
+                 asesorias={asesorias}
+
+                 chatMensajes={chatMensajes}
+
+                 chatEndRef={chatEndRef}
+
+                 nuevoMensaje={nuevoMensaje}
+
+                 setNuevoMensaje={setNuevoMensaje}
+
+                 enviarMensajeChatReal={enviarMensajeChatReal}
+
+                 videoRemotoRef={videoRemotoRef}
+
+                 hayVideoRemoto={hayVideoRemoto}
+
+                 videoWebcamLocalRef={videoWebcamLocalRef}
+
+                 camaraActivada={camaraActivada}
+
+                 microfonoActivado={microfonoActivado}
+
+                 toggleMicrofono={toggleMicrofono}
+
+                 toggleCamara={toggleCamara}
+
+               />
+
+             </div>
+
+           </div>
+
+        )}
+
+
+
+      </div>
+
+
+
+      {/* ==========================================
+
+          MODALES TÉCNICOS FLOTANTES (GLOBALES)
+
+      ========================================== */}
+
+
+
+      {/* MODAL PARA INSERTAR ASIENTO */}
+
+      {mostrarFormulario && (
+
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,0.85)', backdropFilter: 'blur(8px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 999 }}>
+
+          <div style={{ backgroundColor: '#fff', padding: '32px', borderRadius: '24px', width: '450px', display: 'flex', flexDirection: 'column', gap: '16px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', border: '1px solid #cbd5e1', position: 'relative', animation: 'fadeIn 0.2s ease-out' }}>
+
+            
+
+            <button onClick={() => setMostrarFormulario(false)} style={{ position: 'absolute', top: '20px', right: '20px', background: '#f1f5f9', border: 'none', color: '#475569', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', width: '32px', height: '32px', borderRadius: '50%', transition: 'all 0.2s', ':hover': { backgroundColor: '#e2e8f0' } }}>
+
+              {Iconos.Cerrar}
+
+            </button>
+
+
+
+            <h3 style={{ margin: '0 0 5px 0', fontSize: '26px', color: '#0f172a', fontWeight: '900' }}>Inyectar Transacción</h3>
+
+            <p style={{ margin: '0 0 15px 0', color: '#64748b', fontSize: '14px', lineHeight: '1.5', fontWeight: '500' }}>
+
+              Los asientos se reflejarán instantáneamente en tu balance líquido y cálculos de IVA e ISR simulados.
+
+            </p>
+
+            
+
+            <div>
+
+              <label style={css.labelAuth}>Dirección del Flujo de Capital</label>
+
+              <select style={{...css.inputAuth, marginBottom: 0, fontWeight: 'bold', color: nuevoMovimiento.tipo === 'Ingreso' ? '#059669' : '#ef4444'}} value={nuevoMovimiento.tipo} onChange={e => setNuevoMovimiento({ ...nuevoMovimiento, tipo: e.target.value })}>
+
+                <option value="Ingreso">Entrada Positiva (Ingreso Bruto)</option>
+
+                <option value="Gasto">Salida Operativa (Gasto Deducible/No Deducible)</option>
+
+              </select>
+
+            </div>
+
+            
+
+            <div>
+
+              <label style={css.labelAuth}>Volumen Numérico Equivalente ($ MXN)</label>
+
+              <input type="number" placeholder="0.00" style={{...css.inputAuth, marginBottom: 0, fontSize: '20px', fontWeight: '900', color: '#0f172a'}} value={nuevoMovimiento.monto} onChange={e => setNuevoMovimiento({ ...nuevoMovimiento, monto: e.target.value })} />
+
+            </div>
+
+
+
+            <div>
+
+              <label style={css.labelAuth}>Payload de Descripción Comercial</label>
+
+              <input type="text" placeholder="Ej. Adquisición de materiales ecológicos..." style={{...css.inputAuth, marginBottom: 0}} value={nuevoMovimiento.descripcion} onChange={e => setNuevoMovimiento({ ...nuevoMovimiento, descripcion: e.target.value })} />
+
+            </div>
+
+            
+
+            <div style={{ display: 'flex', gap: '15px' }}>
+
+              <div style={{ flex: 1 }}>
+
+                <label style={css.labelAuth}>Categorización Root</label>
+
+                <select style={{...css.inputAuth, marginBottom: 0}} value={nuevoMovimiento.categoria} onChange={e => setNuevoMovimiento({ ...nuevoMovimiento, categoria: e.target.value })}>
+
+                  <option value="Ventas">Ventas (Ingresos)</option>
+
+                  <option value="Materiales">Materiales y Suministros</option>
+
+                  <option value="Servicios">Servicios Básicos (Luz, Net)</option>
+
+                  <option value="Otros">Otros (Requiere Auditoría)</option>
+
+                </select>
+
+              </div>
+
+              <div style={{ flex: 1 }}>
+
+                <label style={css.labelAuth}>Método Transaccional</label>
+
+                <select style={{...css.inputAuth, marginBottom: 0}} value={nuevoMovimiento.metodo_de_pago} onChange={e => setNuevoMovimiento({ ...nuevoMovimiento, metodo_de_pago: e.target.value })}>
+
+                  <option value="Transferencia">Red Bancaria (SPEI)</option>
+
+                  <option value="Tarjeta">Terminal POS (TDD/TDC)</option>
+
+                  <option value="Efectivo">Bóveda Física (Efectivo)</option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+            
+
+            <div style={{ display: 'flex', gap: '15px', marginTop: '20px' }}>
+
+              <button style={{...css.btnSecundario, flex: 1}} onClick={() => setMostrarFormulario(false)}>Cancelar Operación</button>
+
+              <button style={{...css.btnPrincipal, flex: 2, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px'}} onClick={guardarAsientoWrapper}>{Iconos.Plus} Inyectar a la Base de Datos</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      )}
+
+
+
+      {/* MODAL DE PASARELA DE PAGO FLOTANTE */}
+
+      {mostrarPasarela && (
+
+         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,0.95)', backdropFilter: 'blur(10px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
+
+            <div style={{ backgroundColor: '#fff', padding: '40px', borderRadius: '24px', width: '450px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', position: 'relative' }}>
+
+               
+
+               <button onClick={() => setMostrarPasarela(false)} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', transition: 'color 0.2s', ':hover': {color: '#ef4444'} }}>{Iconos.Cerrar}</button>
+
+               
+
+               <h2 style={{ fontSize: '24px', color: '#0f172a', margin: '0 0 5px 0', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '10px' }}>{Iconos.Tarjeta} Pasarela de Pago API</h2>
+
+               <p style={{ color: '#475569', marginBottom: '25px', fontWeight: '500' }}>Autorización requerida para el <strong>Módulo Premium ($199 MXN)</strong>.</p>
+
+               
+
+               {estadoPago === 'espera' ? (
+
+                 <>
+
+                   <label style={css.labelAuth}>PAN (Número de Tarjeta)</label>
+
+                   <input type="text" placeholder="0000 0000 0000 0000" maxLength="19" style={{...css.inputAuth, letterSpacing: '2px', fontFamily: 'monospace', fontSize: '18px', fontWeight: 'bold'}} value={datosPago.numero} onChange={e => setDatosPago({...datosPago, numero: e.target.value})} />
+
+                   
+
+                   <label style={css.labelAuth}>Nombre del Titular Receptáculo</label>
+
+                   <input type="text" placeholder="Validación de identidad" style={css.inputAuth} value={datosPago.nombre} onChange={e => setDatosPago({...datosPago, nombre: e.target.value})} />
+
+                   
+
+                   <div style={{ display: 'flex', gap: '15px' }}>
+
+                     <div style={{ flex: 1 }}>
+
+                       <label style={css.labelAuth}>Vencimiento</label>
+
+                       <input type="text" placeholder="MM/AA" maxLength="5" style={{...css.inputAuth, textAlign: 'center'}} value={datosPago.vencimiento} onChange={e => setDatosPago({...datosPago, vencimiento: e.target.value})} />
+
+                     </div>
+
+                     <div style={{ flex: 1 }}>
+
+                       <label style={css.labelAuth}>Hash CVV</label>
+
+                       <input type="password" placeholder="123" maxLength="4" style={{...css.inputAuth, textAlign: 'center', letterSpacing: '3px'}} value={datosPago.cvv} onChange={e => setDatosPago({...datosPago, cvv: e.target.value})} />
+
+                     </div>
+
+                   </div>
+
+                   
+
+                   <button style={{...css.btnPrincipal, width: '100%', marginTop: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px'}} onClick={procesarPagoSimulado}>
+
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+
+                      Autorizar y Encriptar Pago
+
+                   </button>
+
+                   <p style={{textAlign: 'center', fontSize: '12px', color: '#94a3b8', marginTop: '15px'}}>Interconexión protegida con túnel TLS 1.3 directo al Gateway.</p>
+
+                 </>
+
+               ) : estadoPago === 'cargando' ? (
+
+                 <div style={{ textAlign: 'center', padding: '40px 0' }}>
+
+                   <div style={{ width: '50px', height: '50px', border: '5px solid #cbd5e1', borderTop: '5px solid #2563eb', borderRadius: '50%', margin: '0 auto 20px auto', animation: 'spin 0.8s linear infinite' }}></div>
+
+                   <h3 style={{ color: '#0f172a', fontWeight: '900' }}>Negociando Handshake Bancario...</h3>
+
+                   <p style={{ color: '#64748b', fontWeight: '500' }}>Validando fondos. No corrompas la sesión cerrando esta pestaña.</p>
+
+                 </div>
+
+               ) : (
+
+                 <div style={{ textAlign: 'center', padding: '40px 0' }}>
+
+                   <div style={{ color: '#059669', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'center' }}>
+
+                     <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+
+                   </div>
+
+                   <h3 style={{ color: '#059669', fontSize: '28px', fontWeight: '900' }}>¡Token de Pago Verificado!</h3>
+
+                   <p style={{ color: '#475569', fontWeight: '500', lineHeight: '1.6' }}>Bienvenido al ecosistema escalado Premium de EcoLedger. Tus módulos avanzados se están inicializando en el Dashboard en este momento.</p>
+
+                 </div>
+
+               )}
+
+             </div>
+
+         </div>
+
+      )}
+
+
+
+      {/* LECTOR DE ARTÍCULOS (BASE DE CONOCIMIENTO EXPANDIDA) */}
+
+      {articuloActivo && (
+
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,0.95)', backdropFilter: 'blur(8px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
+
+          <div style={{ backgroundColor: '#fff', borderRadius: '24px', width: '90%', maxWidth: '800px', maxHeight: '90vh', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', position: 'relative', animation: 'slideUp 0.3s ease-out' }}>
+
+            
+
+            <button onClick={() => setArticuloActivo(null)} style={{ position: 'absolute', top: '20px', right: '20px', background: 'rgba(15,23,42,0.8)', color: '#fff', border: 'none', width: '40px', height: '40px', borderRadius: '50%', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', transition: 'all 0.2s', zIndex: 10, backdropFilter: 'blur(4px)', boxShadow: '0 4px 6px rgba(0,0,0,0.3)', ':hover': {transform: 'scale(1.1)'} }}>
+
+              {Iconos.Cerrar}
+
+            </button>
+
+
+
+            <div style={{ height: '300px', backgroundImage: `url(${articuloActivo.img})`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' }}>
+
+               <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '150px', background: 'linear-gradient(to top, rgba(255,255,255,1), rgba(255,255,255,0))' }}></div>
+
+            </div>
+
+
+
+            <div style={{ padding: '0 40px 40px 40px', overflowY: 'auto', flex: 1 }}>
+
+              <span style={{ fontSize: '13px', fontWeight: '900', color: '#059669', textTransform: 'uppercase', letterSpacing: '1px', backgroundColor: '#d1fae5', padding: '4px 10px', borderRadius: '8px' }}>{articuloActivo.tag}</span>
+
+              <h2 style={{ margin: '15px 0 25px 0', fontSize: '36px', color: '#0f172a', fontWeight: '900', lineHeight: '1.2' }}>{articuloActivo.titulo}</h2>
+
+              
+
+              <div style={{ color: '#334155', lineHeight: '1.9', fontSize: '17px', fontWeight: '500' }}>
+
+                {articuloActivo.contenidoCompleto ? articuloActivo.contenidoCompleto : <p>{articuloActivo.desc}</p>}
+
+              </div>
+
+              
+
+              <div style={{ marginTop: '40px', paddingTop: '20px', borderTop: '2px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+
+                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+
+                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#0f172a', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>E</div>
+
+                    <div>
+
+                      <span style={{ display: 'block', fontWeight: '800', color: '#0f172a', fontSize: '14px' }}>Equipo Editorial EcoLedger</span>
+
+                      <span style={{ display: 'block', color: '#64748b', fontSize: '12px', fontWeight: 'bold' }}>Revisado: {hoyStr}</span>
+
+                    </div>
+
+                 </div>
+
+                 <button style={css.btnSecundario} onClick={() => setArticuloActivo(null)}>Finalizar Lectura</button>
+
+              </div>
+
+            </div>
+
+
+
+          </div>
+
+        </div>
+
+      )}
+
+      
+
+      {/* Estilos CSS Inline extra para animaciones complejas */}
+
+      <style dangerouslySetInnerHTML={{__html: `
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+      `}} />
+
+
+
+    </div>
+
+  );
+
+}
+
+
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+components/admin/ColaAsesorias.jsx
+
+import { css } from '../assets/utils/theme';
+
+import { Iconos } from '../assets/utils/icons';
+
+
+
+export const ComponentePlanes = ({ modoInterno, setVista, usuarioReal, iniciarPagoModal, setPlanPreseleccionado }) => {
+
+  // ... resto del código
+
+  const planActual = usuarioReal?.suscripcion || 'Gratuito';
+
+
+
+  const seleccionarYRegistrar = (plan) => {
+
+    if (setPlanPreseleccionado) setPlanPreseleccionado(plan);
+
+    setVista('registro');
+
+  };
+
+
+
+  return (
+
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '30px', justifyContent: 'center', maxWidth: '1000px', margin: '0 auto' }}>
+
+      
+
+      {/* PLAN GRATUITO */}
+
+      <div style={css.planCard(false)}>
+
+        <h3 style={{ fontSize: '24px', color: '#0f172a', margin: '0 0 10px 0', fontWeight: '800' }}>Plan Gratuito</h3>
+
+        <p style={{ color: '#475569', fontSize: '14px', marginBottom: '20px' }}>Para emprendedores físicos y microempresas ecológicas que van iniciando.</p>
+
+        <h2 style={{ fontSize: '48px', color: '#0f172a', margin: '0 0 30px 0', fontWeight: '900' }}>$0 <span style={{ fontSize: '16px', color: '#64748b', fontWeight: '600' }}>/mes</span></h2>
+
+        
+
+        <div style={{ marginBottom: '20px' }}>
+
+            <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#059669', textTransform: 'uppercase' }}>Incluye:</span>
+
+            <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 20px 0', color: '#334155', lineHeight: '2.5', fontWeight: '500' }}>
+
+              <li>{Iconos.Check} Registro de ingresos y gastos.</li>
+
+              <li>{Iconos.Check} Dashboard básico y 1 reporte mensual.</li>
+
+              <li>{Iconos.Check} Recordatorios básicos.</li>
+
+              <li>{Iconos.Check} Acceso limitado al centro educativo.</li>
+
+            </ul>
+
+            <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#ef4444', textTransform: 'uppercase' }}>Limitaciones:</span>
+
+            <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 30px 0', color: '#94a3b8', lineHeight: '2.5', fontWeight: '500' }}>
+
+              <li>{Iconos.Cerrar} Sin asesorías en línea.</li>
+
+              <li>{Iconos.Cerrar} Sin auditorías ni exportaciones avanzadas.</li>
+
+              <li>{Iconos.Cerrar} Almacenamiento limitado en la nube.</li>
+
+            </ul>
+
+        </div>
+
+
+
+        {modoInterno ? (
+
+          <button style={{ ...css.btnSecundario, width: '100%', opacity: planActual === 'Gratuito' ? 0.5 : 1 }} disabled={planActual === 'Gratuito'} onClick={() => iniciarPagoModal('Gratuito')}>
+
+            {planActual === 'Gratuito' ? 'Plan Actual' : 'Bajar a Plan Gratuito'}
+
+          </button>
+
+        ) : (
+
+          <button style={{ ...css.btnSecundario, width: '100%' }} onClick={() => seleccionarYRegistrar('Gratuito')}>Comenzar Gratis</button>
+
+        )}
+
+      </div>
+
+
+
+      {/* PLAN PREMIUM */}
+
+      <div style={css.planCard(true)}>
+
+        <div style={{ position: 'absolute', top: '0px', left: '0px', right: '0px', backgroundColor: '#059669', color: '#fff', padding: '6px 16px', textAlign: 'center', fontSize: '13px', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(5, 150, 105, 0.3)' }}>PLAN RECOMENDADO</div>
+
+        <h3 style={{ fontSize: '24px', color: '#0f172a', margin: '30px 0 10px 0', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: '800' }}>{Iconos.Estrella} Plan Premium</h3>
+
+        <p style={{ color: '#475569', fontSize: '14px', marginBottom: '20px' }}>Para empresas que requieren control total, auditoría constante y asesoría fiscal.</p>
+
+        <h2 style={{ fontSize: '48px', color: '#0f172a', margin: '0', fontWeight: '900' }}>$199 <span style={{ fontSize: '16px', color: '#64748b', fontWeight: '600' }}>MXN /mes</span></h2>
+
+        <p style={{ color: '#059669', fontSize: '14px', fontWeight: 'bold', margin: '5px 0 30px 0' }}>o pago anual de $1,999 MXN</p>
+
+        
+
+        <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#059669', textTransform: 'uppercase' }}>Beneficios Exclusivos:</span>
+
+        <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 30px 0', color: '#334155', lineHeight: '2.5', fontWeight: '500' }}>
+
+          <li>{Iconos.Check} <strong>Contabilidad Avanzada:</strong> Reportes ilimitados, gráficas y exportación PDF/Excel.</li>
+
+          <li>{Iconos.Check} <strong>Asesorías en Línea:</strong> Videollamadas y chat prioritario con especialistas.</li>
+
+          <li>{Iconos.Check} <strong>Soporte Fiscal:</strong> Asignación de tickets a equipo experto (Anette, Briza, etc).</li>
+
+          <li>{Iconos.Check} <strong>Auditorías Automatizadas:</strong> Detección de errores fiscales y financieros.</li>
+
+          <li>{Iconos.Check} <strong>Extras:</strong> Almacenamiento ilimitado y acceso total al centro educativo.</li>
+
+        </ul>
+
+
+
+        {modoInterno ? (
+
+          <button style={{ ...css.btnPrincipal, width: '100%', opacity: planActual === 'Premium' ? 0.5 : 1 }} disabled={planActual === 'Premium'} onClick={() => iniciarPagoModal('Premium')}>
+
+            {planActual === 'Premium' ? 'Plan Actual' : 'Actualizar a Premium ($199/mes)'}
+
+          </button>
+
+        ) : (
+
+          <button style={{ ...css.btnPrincipal, width: '100%' }} onClick={() => seleccionarYRegistrar('Premium')}>Elegir Plan Premium</button>
+
+        )}
+
+      </div>
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+components/admin/PerfilUsuarioAdmin.jsx
+
+import { useState, useMemo } from 'react';
+
+import { css } from '../../assets/utils/theme';
+
+import { Iconos } from '../../assets/utils/icons';
+
+import { useData } from '../../context/DataContext';
+
+
+
+export const PerfilUsuarioAdmin = ({ usuario, setUsuarioSeleccionado }) => {
+
+  const { movimientos } = useData();
+
+
+
+  // ==========================================
+
+  // LÓGICA FINANCIERA (SOLO PARA CLIENTES)
+
+  // ==========================================
+
+  const movimientosUsuario = useMemo(() => {
+
+    // Si es admin, abortamos el filtro porque no tiene libro mayor
+
+    if (usuario.rol === 'admin') return [];
+
+    return movimientos.filter(m => m.id_usuario === usuario.id_usuario);
+
+  }, [movimientos, usuario.id_usuario, usuario.rol]);
+
+
+
+  const ingresosTotales = movimientosUsuario.filter(m => m.tipo_movimiento === 'Ingreso').reduce((sum, m) => sum + Number(m.monto), 0);
+
+  const gastosTotales = movimientosUsuario.filter(m => m.tipo_movimiento === 'Gasto').reduce((sum, m) => sum + Number(m.monto), 0);
+
+  const balanceNeto = ingresosTotales - gastosTotales;
+
+
+
+  const [notaInterna, setNotaInterna] = useState('El cliente presenta inconsistencias en los tickets de la semana 2. Revisar facturas CFDI 4.0.');
+
+  const [alertas] = useState([
+
+    { id: 1, tipo: 'Peligro', msj: 'Reporta más gastos que ingresos este mes.' }
+
+  ]);
+
+
+
+  const manejarDescargaAdmin = () => {
+
+    try {
+
+      const encabezados = "ID,Fecha,Descripcion,Categoria,Metodo_Pago,Tipo,Monto\n";
+
+      const filas = movimientosUsuario.map(m => `${m.id_movimiento},${String(m.fecha).split('T')[0]},"${m.descripcion}",${m.categoria},${m.metodo_de_pago || 'N/A'},${m.tipo_movimiento},${m.monto}`).join("\n");
+
+      const blob = new Blob([encabezados + filas], { type: 'text/csv;charset=utf-8;' });
+
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+
+      link.href = url;
+
+      link.download = `Auditoria_${usuario.nombre_completo.replace(/\s+/g, '_')}_EcoLedger.csv`;
+
+      document.body.appendChild(link); link.click(); document.body.removeChild(link); window.URL.revokeObjectURL(url);
+
+    } catch (error) {
+
+      console.error("Error en la descarga del CSV:", error);
+
+      alert("Error al extraer la base de datos del usuario.");
+
+    }
+
+  };
+
+
+
+  // ==========================================
+
+  // VISTA 1: FICHA DE PERSONAL (SI ES ADMIN)
+
+  // ==========================================
+
+  if (usuario.rol === 'admin') {
+
+    return (
+
+      <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
+
+        {/* CABECERA */}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '25px' }}>
+
+          <button 
+
+            onClick={() => setUsuarioSeleccionado(null)} 
+
+            style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold', color: '#475569', transition: 'all 0.2s' }}
+
+          >
+
+            ← Volver al Directorio
+
+          </button>
+
+          <h2 style={{ fontSize: '24px', color: '#0f172a', margin: 0, fontWeight: '900' }}>
+
+            Ficha de Personal Institucional
+
+          </h2>
+
+        </div>
+
+
+
+        {/* GRID DE STAFF */}
+
+        <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
+
+          
+
+          {/* 1. Tarjeta de Identidad Staff */}
+
+          <div style={{ flex: 1, minWidth: '300px', backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', borderTop: '4px solid #0f172a', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
+
+              <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: '#0f172a', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', fontWeight: 'bold' }}>
+
+                {usuario.nombre_completo.charAt(0).toUpperCase()}
+
+              </div>
+
+              <div>
+
+                <h3 style={{ margin: '0 0 4px 0', fontSize: '18px', color: '#0f172a', fontWeight: '800' }}>{usuario.nombre_completo}</h3>
+
+                <span style={{ fontSize: '12px', color: '#fff', backgroundColor: '#2563eb', padding: '4px 8px', borderRadius: '4px', fontWeight: 'bold' }}>Administrador del Sistema (Nivel 5)</span>
+
+              </div>
+
+            </div>
+
+            <div style={{ fontSize: '14px', color: '#475569', lineHeight: '2' }}>
+
+              <p style={{ margin: '5px 0' }}><strong>ID Credencial:</strong> #{usuario.id_usuario}</p>
+
+              <p style={{ margin: '5px 0' }}><strong>Email Institucional:</strong> {usuario.correo_electronico}</p>
+
+              <p style={{ margin: '5px 0' }}><strong>Departamento:</strong> {usuario.area_admin || 'Gestión Operativa y Mantenimiento'}</p>
+
+              <p style={{ margin: '5px 0', color: '#94a3b8' }}>Incorporación al equipo: {String(usuario.fecha_registro).split('T')[0]}</p>
+
+            </div>
+
+          </div>
+
+
+
+          {/* 2. Tarjeta de Permisos (Sustituye a Billing) */}
+
+          <div style={{ flex: 1, minWidth: '300px', backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #cbd5e1', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+
+            <h4 style={{ margin: '0 0 15px 0', fontSize: '14px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>Permisos y Seguridad</h4>
+
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '13px', color: '#334155', lineHeight: '2.5' }}>
+
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>✅ Acceso total a Bóveda de Usuarios y Logs transaccionales.</li>
+
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>✅ Control de Infraestructura, API de Pagos y Módulos WebRTC.</li>
+
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>✅ Bypass de Facturación (Nodo exento de cobro mensual).</li>
+
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '15px', color: '#059669', fontWeight: 'bold' }}>
+
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+
+                Validación de Token 2FA Activo en Base de Datos.
+
+              </li>
+
+            </ul>
+
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+
+
+
+  // ==========================================
+
+  // VISTA 2: EXPEDIENTE CRM (SI ES EMPRENDEDOR)
+
+  // ==========================================
+
+  return (
+
+    <div style={{ animation: 'fadeIn 0.3s ease-out' }}>
+
+      {/* CABECERA Y BOTÓN DE REGRESO */}
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '25px' }}>
+
+        <button 
+
+          onClick={() => setUsuarioSeleccionado(null)} 
+
+          style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold', color: '#475569', transition: 'all 0.2s' }}
+
+        >
+
+          ← Volver al Directorio
+
+        </button>
+
+        <h2 style={{ fontSize: '24px', color: '#0f172a', margin: 0, fontWeight: '900' }}>
+
+          Expediente Contable y CRM
+
+        </h2>
+
+      </div>
+
+
+
+      {/* GRID DE 3 COLUMNAS PARA CLIENTES */}
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gap: '24px', alignItems: 'start' }}>
+
+        
+
+        {/* COLUMNA IZQUIERDA: IDENTIDAD Y BILLING */}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+          
+
+          <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
+
+              <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: '#0f172a', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', fontWeight: 'bold' }}>
+
+                {usuario.nombre_completo.charAt(0).toUpperCase()}
+
+              </div>
+
+              <div>
+
+                <h3 style={{ margin: '0 0 4px 0', fontSize: '18px', color: '#0f172a', fontWeight: '800' }}>{usuario.nombre_completo}</h3>
+
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '500', backgroundColor: '#f1f5f9', padding: '2px 8px', borderRadius: '4px' }}>Nodo #{usuario.id_usuario}</span>
+
+              </div>
+
+            </div>
+
+            
+
+            <div style={{ fontSize: '13px', color: '#475569', lineHeight: '1.8' }}>
+
+              <p style={{ margin: '5px 0' }}><strong>Email:</strong> {usuario.correo_electronico}</p>
+
+              <p style={{ margin: '5px 0' }}><strong>Negocio:</strong> {usuario.tipo_negocio || 'Sostenible General'}</p>
+
+              <p style={{ margin: '5px 0' }}><strong>RFC:</strong> {usuario.rfc || 'Pendiente_Carga'}</p>
+
+              <p style={{ margin: '5px 0', color: '#94a3b8' }}>Registro: {String(usuario.fecha_registro).split('T')[0]}</p>
+
+            </div>
+
+          </div>
+
+
+
+          <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+
+            <h4 style={{ margin: '0 0 15px 0', fontSize: '14px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>Suscripción (Billing)</h4>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
+
+              <span style={{ backgroundColor: usuario.plan_suscripcion === 'Premium' ? '#fef3c7' : '#f1f5f9', color: usuario.plan_suscripcion === 'Premium' ? '#d97706' : '#475569', padding: '6px 12px', borderRadius: '8px', fontWeight: '900', fontSize: '14px', border: `1px solid ${usuario.plan_suscripcion === 'Premium' ? '#f59e0b' : '#cbd5e1'}` }}>
+
+                {usuario.plan_suscripcion || 'Gratuito'}
+
+              </span>
+
+              <span style={{ color: '#059669', fontSize: '12px', fontWeight: 'bold' }}>● Activo</span>
+
+            </div>
+
+            
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+
+              <button style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '8px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold', color: '#0f172a', cursor: 'pointer' }}>Regalar mes Premium</button>
+
+              <button style={{ background: '#fff1f2', border: '1px solid #fecdd3', padding: '8px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold', color: '#e11d48', cursor: 'pointer' }}>Forzar Cancelación</button>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+
+
+
+        {/* COLUMNA CENTRAL: RADIOGRAFÍA CONTABLE */}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+          
+
+          <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+
+              <h4 style={{ margin: 0, fontSize: '18px', color: '#0f172a', fontWeight: '900' }}>Radiografía Contable</h4>
+
+              <button onClick={manejarDescargaAdmin} style={{ ...css.btnSecundario, padding: '6px 12px', fontSize: '12px', margin: 0, display: 'flex', alignItems: 'center', gap: '5px' }}>
+
+                {Iconos.Descarga} Exportar CSV
+
+              </button>
+
+            </div>
+
+
+
+            <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+
+              <div style={{ flex: 1, backgroundColor: '#f8fafc', padding: '15px', borderRadius: '12px', borderLeft: '4px solid #059669' }}>
+
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 'bold' }}>Ingresos</span>
+
+                <div style={{ fontSize: '18px', fontWeight: '900', color: '#059669' }}>${ingresosTotales.toLocaleString()}</div>
+
+              </div>
+
+              <div style={{ flex: 1, backgroundColor: '#f8fafc', padding: '15px', borderRadius: '12px', borderLeft: '4px solid #ef4444' }}>
+
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 'bold' }}>Gastos</span>
+
+                <div style={{ fontSize: '18px', fontWeight: '900', color: '#ef4444' }}>${gastosTotales.toLocaleString()}</div>
+
+              </div>
+
+              <div style={{ flex: 1, backgroundColor: '#f8fafc', padding: '15px', borderRadius: '12px', borderLeft: `4px solid ${balanceNeto >= 0 ? '#3b82f6' : '#f59e0b'}` }}>
+
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 'bold' }}>Balance Neto</span>
+
+                <div style={{ fontSize: '18px', fontWeight: '900', color: balanceNeto >= 0 ? '#3b82f6' : '#f59e0b' }}>${balanceNeto.toLocaleString()}</div>
+
+              </div>
+
+            </div>
+
+
+
+            {alertas.map(alerta => (
+
+              <div key={alerta.id} style={{ backgroundColor: '#fff1f2', border: '1px solid #fecdd3', padding: '12px 15px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
+
+                <div style={{ color: '#e11d48' }}>⚠️</div>
+
+                <div style={{ fontSize: '13px', color: '#be123c', fontWeight: '600' }}>{alerta.msj}</div>
+
+              </div>
+
+            ))}
+
+
+
+            <h5 style={{ margin: '0 0 10px 0', fontSize: '14px', color: '#475569', fontWeight: '800' }}>Últimos Registros (Audit-Log)</h5>
+
+            <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
+
+              <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontSize: '12px' }}>
+
+                <thead style={{ backgroundColor: '#f8fafc' }}>
+
+                  <tr>
+
+                    <th style={{ padding: '10px', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>FECHA</th>
+
+                    <th style={{ padding: '10px', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>CONCEPTO</th>
+
+                    <th style={{ padding: '10px', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>MONTO</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  {movimientosUsuario.length === 0 ? (
+
+                    <tr><td colSpan="3" style={{ textAlign: 'center', padding: '20px', color: '#94a3b8' }}>Sin movimientos registrados.</td></tr>
+
+                  ) : (
+
+                    movimientosUsuario.slice(0, 10).map(m => (
+
+                      <tr key={m.id_movimiento}>
+
+                        <td style={{ padding: '10px', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{String(m.fecha).split('T')[0]}</td>
+
+                        <td style={{ padding: '10px', borderBottom: '1px solid #e2e8f0', color: '#0f172a', fontWeight: '600' }}>{m.descripcion}</td>
+
+                        <td style={{ padding: '10px', borderBottom: '1px solid #e2e8f0', color: m.tipo_movimiento === 'Ingreso' ? '#059669' : '#ef4444', fontWeight: 'bold' }}>
+
+                          {m.tipo_movimiento === 'Ingreso' ? '+' : '-'}${Number(m.monto).toLocaleString()}
+
+                        </td>
+
+                      </tr>
+
+                    ))
+
+                  )}
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        {/* COLUMNA DERECHA: SOPORTE Y SUPERPODERES */}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+
+          
+
+          <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+
+            <h4 style={{ margin: '0 0 15px 0', fontSize: '14px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>Soporte y Asesoría</h4>
+
+            <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', padding: '15px', borderRadius: '8px', marginBottom: '15px' }}>
+
+              <span style={{ fontSize: '11px', color: '#2563eb', fontWeight: 'bold', textTransform: 'uppercase' }}>Próxima Cita (Auditoría)</span>
+
+              <div style={{ fontSize: '14px', color: '#1e3a8a', fontWeight: '900', margin: '5px 0' }}>Jueves, 18 de Junio 2026 - 10:00 AM</div>
+
+              <button style={{ ...css.btnPrincipal, width: '100%', margin: '10px 0 0 0', padding: '8px', fontSize: '12px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px' }}>
+
+                {Iconos.Video} Iniciar WebRTC
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+
+          <div style={{ backgroundColor: '#fffbeb', borderRadius: '16px', padding: '24px', border: '1px solid #fde68a', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+
+            <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', color: '#92400e', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '5px' }}>
+
+              🕵️ Notas Internas
+
+            </h4>
+
+            <p style={{ fontSize: '11px', color: '#b45309', marginBottom: '10px' }}>El usuario no tiene acceso a este bloque.</p>
+
+            <textarea 
+
+              value={notaInterna}
+
+              onChange={(e) => setNotaInterna(e.target.value)}
+
+              style={{ width: '100%', height: '80px', padding: '10px', borderRadius: '8px', border: '1px solid #fcd34d', backgroundColor: '#fff', fontSize: '12px', color: '#0f172a', resize: 'vertical' }}
+
+            />
+
+            <button style={{ background: '#d97706', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer', marginTop: '10px' }} onClick={() => alert("Nota interna guardada.")}>Guardar Nota</button>
+
+          </div>
+
+
+
+          <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px rgba(0,0,0,0.02)' }}>
+
+            <h4 style={{ margin: '0 0 15px 0', fontSize: '14px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>Superpoderes Admin</h4>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+
+              <button style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '10px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', color: '#334155', cursor: 'pointer', textAlign: 'left' }}>🔔 Enviar Recordatorio Push</button>
+
+              <button style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '10px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', color: '#334155', cursor: 'pointer', textAlign: 'left' }}>📄 Subir Acuse del SAT (PDF)</button>
+
+              <button style={{ background: '#fff1f2', border: '1px solid #fecdd3', padding: '10px', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', color: '#e11d48', cursor: 'pointer', textAlign: 'left', marginTop: '10px' }} onClick={() => alert(`La cuenta de ${usuario.nombre_completo} ha sido bloqueada del sistema.`)}>⛔ Suspender Cuenta</button>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+components/emprendedor/SoporteTickets.jsx
+
+import { css } from '../../assets/utils/theme';
+
+import { Iconos } from '../../assets/utils/icons';
+
+
+
+export const SoporteTickets = ({ usuarioReal, setTabActiva, formSoporte, setFormSoporte, enviarTicketSoporte, ticketsSoporte }) => {
+
+  if (usuarioReal?.suscripcion === 'Gratuito') {
+
+    return (
+
+      <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '30px', border: '1px solid #cbd5e1' }}>
+
+        <div style={{ textAlign: 'center', padding: '40px' }}>
+
+          <div style={{ fontSize: '48px', marginBottom: '15px', color: '#cbd5e1' }}>{Iconos.Lock}</div>
+
+          <h2 style={{ color: '#0f172a', fontWeight: '900' }}>Soporte Prioritario Nivel Premium</h2>
+
+          <p style={{ color: '#475569', marginBottom: '20px' }}>El acceso directo mediante sockets a nuestro equipo de ingenieros y auditores especializados requiere habilitar la suscripción Premium.</p>
+
+          <button style={css.btnPrincipal} onClick={() => setTabActiva('suscripciones')}>Mejorar Infraestructura a Premium</button>
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+
+
+
+  return (
+
+    <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '30px', border: '1px solid #cbd5e1' }}>
+
+      <h2 style={{ margin: '0 0 20px 0', color: '#0f172a', fontWeight: '900' }}>Centro de Aclaraciones y Soporte en Línea</h2>
+
+      <div style={{ display: 'flex', gap: '20px', marginBottom: '20px' }}>
+
+        <div style={{ flex: 1 }}>
+
+          <label style={css.labelAuth}>Tema Central del Log</label>
+
+          <select style={{...css.inputAuth, marginBottom: '0'}} value={formSoporte.tema} onChange={e => setFormSoporte({...formSoporte, tema: e.target.value})}>
+
+            <option value="">Selecciona un nodo de atención...</option>
+
+            <option value="Pagos">Pagos y Suscripciones de Plataforma (Se asocia a Anette)</option>
+
+            <option value="Sistemas">Falla de Red o Plataforma (Se asocia a Briza)</option>
+
+            <option value="Auditoria">Dudas de Auditoría / Videollamada (Se asocia a José Miguel)</option>
+
+            <option value="Fiscal">Inconsistencias con SAT o Impuestos (Se asocia a Eliu)</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <label style={css.labelAuth}>Descripción del Problema Operativo</label>
+
+      <textarea style={{...css.inputAuth, height: '120px', resize: 'none'}} placeholder="Describe la traza del error o tu consulta en detalle..." value={formSoporte.descripcion} onChange={e => setFormSoporte({...formSoporte, descripcion: e.target.value})}></textarea>
+
+      <button style={css.btnPrincipal} onClick={enviarTicketSoporte}>Inyectar Ticket en Cola de Atención</button>
+
+
+
+      <h3 style={{ marginTop: '50px', color: '#0f172a', fontWeight: '900', borderBottom: '2px solid #e2e8f0', paddingBottom: '10px' }}>Mis Peticiones Activas</h3>
+
+      {ticketsSoporte.length === 0 ? <p style={{color: '#94a3b8', fontWeight: '500'}}>El array de tickets está vacío. Ningún proceso pendiente.</p> : (
+
+        ticketsSoporte.map(t => (
+
+          <div key={t.id} style={{ border: '1px solid #cbd5e1', padding: '20px', borderRadius: '12px', marginTop: '15px', backgroundColor: '#f8fafc', position: 'relative' }}>
+
+            <span style={{ position: 'absolute', top: '20px', right: '20px', fontSize: '12px', color: '#64748b', fontWeight: 'bold' }}>ID: #{t.id}</span>
+
+            <span style={{...css.badge, backgroundColor: '#e0e7ff', color: '#3730a3', border: '1px solid #4f46e5'}}>{t.tema}</span>
+
+            <strong style={{ display: 'block', margin: '15px 0', fontSize: '16px', color: '#0f172a', lineHeight: '1.5' }}>{t.desc}</strong>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: '#64748b', backgroundColor: '#fff', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0', width: 'fit-content' }}>
+
+               <span>Asignado al especialista: <b style={{color: '#059669'}}>{t.asignado}</b></span>
+
+               <span style={{ color: '#cbd5e1' }}>|</span>
+
+               <span>Estado en pipeline: <span style={{color: '#d97706', fontWeight: 'bold'}}>{t.estado}</span></span>
+
+            </div>
+
+          </div>
+
+        ))
+
+      )}
+
+    </div>
+
+  );
+
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BASE DE DATOS SQL POSTGRE 
+-- Habilitar extensión para identificadores universales si se requiere balanceo distribuido
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- 1. TABLA DE ROLES
+CREATE TABLE roles (
+    id_rol SERIAL PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL,
+    descripcion TEXT,
+    fecha_creacion TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. TABLA DE PERMISOS MASTER
+CREATE TABLE permissions (
+    id_permiso SERIAL PRIMARY KEY,
+    clave VARCHAR(100) UNIQUE NOT NULL,
+    descripcion TEXT
+);
+
+-- 3. TABLA DE USUARIOS (EXTENSIÓN DE TU ESQUEMA POSTGRESQL EXISTENTE)
+CREATE TABLE users (
+    id_usuario SERIAL PRIMARY KEY,
+    nombre_completo VARCHAR(150) NOT NULL,
+    correo_electronico VARCHAR(150) UNIQUE NOT NULL,
+    contrasena_hash VARCHAR(255) NOT NULL,
+    telefono VARCHAR(20),
+    rfc VARCHAR(13) UNIQUE,
+    plan_suscripcion VARCHAR(30) DEFAULT 'Gratuito' CHECK (plan_suscripcion IN ('Gratuito', 'Premium', 'Admin')),
+    estado_cuenta VARCHAR(20) DEFAULT 'Activa' CHECK (estado_cuenta IN ('Activa', 'Suspendida', 'Verificacion')),
+    estado_salud VARCHAR(30) DEFAULT 'Revisión',
+    area_admin VARCHAR(100), -- Para el staff (Anette, Briza, José Miguel, Eliu)
+    token_2fa_secret VARCHAR(128),
+    refresh_token TEXT,
+    ultimo_login TIMESTAMP WITH TIME ZONE,
+    fecha_registro TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. TABLA INTERMEDIA: PERMISOS DE USUARIOS (SISTEMA DE AUTORIZACIONES)
+CREATE TABLE user_permissions (
+    id_usuario_permiso SERIAL PRIMARY KEY,
+    id_usuario INT REFERENCES users(id_usuario) ON DELETE CASCADE,
+    id_permiso INT REFERENCES permissions(id_permiso) ON DELETE CASCADE,
+    asignado_por INT REFERENCES users(id_usuario),
+    fecha_autorizacion TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT unq_user_perm UNIQUE(id_usuario, id_permiso)
+);
+
+-- 5. TABLA DE CONVERSACIONES (SOPORTE MULTI-CLIENTE)
+CREATE TABLE conversations (
+    id_conversacion UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    fecha_creacion TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    ultima_actividad TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 6. PARTICIPANTES DE CONVERSACIÓN
+CREATE TABLE conversation_participants (
+    id_participante SERIAL PRIMARY KEY,
+    id_conversacion UUID REFERENCES conversations(id_conversacion) ON DELETE CASCADE,
+    id_usuario INT REFERENCES users(id_usuario) ON DELETE CASCADE,
+    fecha_unido TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT unq_conv_part UNIQUE(id_conversacion, id_usuario)
+);
+
+-- 7. MENSAJES PERSISTENTES
+CREATE TABLE messages (
+    id_mensaje BIGSERIAL PRIMARY KEY,
+    id_conversacion UUID REFERENCES conversations(id_conversacion) ON DELETE CASCADE,
+    id_emisor INT REFERENCES users(id_usuario) ON DELETE SET NULL,
+    texto TEXT NOT NULL,
+    fecha_hora TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 8. ESTADO LEÍDO / NO LEÍDO POR PARTICIPANTE
+CREATE TABLE message_reads (
+    id_lectura BIGSERIAL PRIMARY KEY,
+    id_mensaje BIGINT REFERENCES messages(id_mensaje) ON DELETE CASCADE,
+    id_usuario INT REFERENCES users(id_usuario) ON DELETE CASCADE,
+    fecha_lectura TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT unq_msg_read UNIQUE(id_mensaje, id_usuario)
+);
+
+-- 9. ADJUNTOS ASOCIADOS A MENSAJES
+CREATE TABLE attachments (
+    id_adjunto UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id_mensaje BIGINT REFERENCES messages(id_mensaje) ON DELETE CASCADE,
+    nombre_archivo VARCHAR(255) NOT NULL,
+    mimetype VARCHAR(100) NOT NULL,
+    tamano_bytes INT NOT NULL,
+    ruta_almacenamiento TEXT NOT NULL,
+    fecha_carga TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 10. CONTROL DE VIDEOLLAMADAS EN TIEMPO REAL (WEBRTC IMMEDIATE)
+CREATE TABLE video_calls (
+    id_llamada UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    sala_id VARCHAR(100) UNIQUE NOT NULL,
+    id_iniciador INT REFERENCES users(id_usuario) ON DELETE SET NULL,
+    estado VARCHAR(20) DEFAULT 'SOLICITADA' CHECK (estado IN ('SOLICITADA', 'ACEPTADA', 'RECHAZADA', 'FINALIZADA')),
+    fecha_inicio TIMESTAMP WITH TIME ZONE,
+    fecha_fin TIMESTAMP WITH TIME ZONE,
+    fecha_creacion TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 11. PARTICIPANTES DE LA LLAMADA
+CREATE TABLE video_call_participants (
+    id_llamada_participante SERIAL PRIMARY KEY,
+    id_llamada UUID REFERENCES video_calls(id_llamada) ON DELETE CASCADE,
+    id_usuario INT REFERENCES users(id_usuario) ON DELETE CASCADE
+);
+
+-- 12. VIDEOLLAMADAS PROGRAMADAS (CRONOGRAMA INTEGRADO)
+CREATE TABLE scheduled_calls (
+    id_agenda SERIAL PRIMARY KEY,
+    id_cliente INT REFERENCES users(id_usuario) ON DELETE CASCADE,
+    id_asignado INT REFERENCES users(id_usuario), -- Especialista asignado
+    fecha_hora TIMESTAMP WITH TIME ZONE NOT NULL,
+    notas TEXT,
+    estado VARCHAR(20) DEFAULT 'PENDIENTE' CHECK (estado IN ('PENDIENTE', 'ACEPTADA', 'RECHAZADA', 'POSPUESTA', 'CANCELADA')),
+    id_llamada_vinculada UUID REFERENCES video_calls(id_llamada) ON DELETE SET NULL
+);
+
+-- 13. BANDEJA DE NOTIFICACIONES ASÍNCRONAS
+CREATE TABLE notifications (
+    id_notificacion BIGSERIAL PRIMARY KEY,
+    id_usuario INT REFERENCES users(id_usuario) ON DELETE CASCADE,
+    titulo VARCHAR(150) NOT NULL,
+    descripcion TEXT NOT NULL,
+    tipo VARCHAR(30) NOT NULL, -- 'NEW_MESSAGE', 'CALL_REQ', 'CALL_SCHED', etc.
+    metadata JSONB, -- Almacena ids de salas, rutas internas
+    leido BOOLEAN DEFAULT FALSE,
+    fecha_creacion TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 14. TELEMETRÍA Y ESTADO ONLINE/OFFLINE EN TIEMPO REAL
+CREATE TABLE online_status (
+    id_usuario INT PRIMARY KEY REFERENCES users(id_usuario) ON DELETE CASCADE,
+    conectado BOOLEAN DEFAULT FALSE,
+    ultima_actividad TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    socket_id VARCHAR(50)
+);
+
+-- 15. BITÁCORA INMUTABLE DE AUDITORÍA DE SEGURIDAD (MÓDULO 6)
+CREATE TABLE audit_logs (
+    id_auditoria BIGSERIAL PRIMARY KEY,
+    id_usuario INT REFERENCES users(id_usuario) ON DELETE SET NULL,
+    evento VARCHAR(100) NOT NULL, -- 'AUTH_LOGIN', 'PERM_CHANGE', 'MSG_SENT'
+    descripcion TEXT NOT NULL,
+    direccion_ip VARCHAR(45),
+    user_agent TEXT,
+    fecha_registro TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============================================================================
+-- ÍNDICES DE RENDIMIENTO PARA PRODUCCIÓN
+-- ============================================================================
+CREATE INDEX idx_messages_conversation ON messages(id_conversacion);
+CREATE INDEX idx_message_reads_user ON message_reads(id_usuario, id_mensaje);
+CREATE INDEX idx_notifications_user_unread ON notifications(id_usuario) WHERE leido = FALSE;
+CREATE INDEX idx_scheduled_calls_datetime ON scheduled_calls(fecha_hora);
+CREATE INDEX idx_audit_logs_event ON audit_logs(evento, fecha_registro);
+
+
+
+
+INDEX.JS BACKEND 

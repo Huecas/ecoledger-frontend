@@ -1,0 +1,30 @@
+// ==========================================
+// ESTILOS GLOBALES
+// ==========================================
+export const css = {
+  layout: { minHeight: '100vh', backgroundColor: '#f8fafc', fontFamily: 'system-ui, sans-serif', color: '#0f172a' },
+  btnPrincipal: { backgroundColor: '#059669', color: '#fff', border: 'none', padding: '14px 28px', borderRadius: '10px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.3s', boxShadow: '0 4px 6px rgba(5, 150, 105, 0.2)' },
+  btnSecundario: { backgroundColor: '#fff', color: '#334155', border: '1px solid #94a3b8', padding: '14px 28px', borderRadius: '10px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.05)' },
+  authContainer: { display: 'flex', minHeight: '100vh' },
+  authImageSide: { flex: 1, backgroundColor: '#091e14', backgroundImage: 'url(https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80)', backgroundSize: 'cover', backgroundPosition: 'center' },
+  authFormSide: { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 10%', backgroundColor: '#fff' },
+  inputAuth: { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #94a3b8', fontSize: '15px', outline: 'none', marginBottom: '15px', boxSizing: 'border-box', backgroundColor: '#ffffff', color: '#0f172a', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.05)', transition: 'border-color 0.2s' },
+  labelAuth: { display: 'block', fontSize: '14px', fontWeight: 'bold', color: '#334155', marginBottom: '6px' },
+  link: { color: '#059669', cursor: 'pointer', fontWeight: 'bold', textDecoration: 'none' },
+  app: { display: 'flex', height: '100vh', backgroundColor: '#f1f5f9', color: '#334155', fontFamily: 'system-ui, sans-serif' },
+  sidebar: { width: '280px', backgroundColor: '#0f172a', color: '#f8fafc', padding: '30px 20px', display: 'flex', flexDirection: 'column', flexShrink: 0 },
+  menuItem: (activo) => ({ padding: '14px 16px', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', fontSize: '15px', fontWeight: '600', backgroundColor: activo ? '#1e293b' : 'transparent', color: activo ? '#10b981' : '#94a3b8', marginBottom: '8px', transition: 'all 0.2s' }),
+  contenedor: { flex: 1, padding: '40px', overflowY: 'auto' },
+  tarjeta: { flex: 1, backgroundColor: '#fff', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' },
+  headerCorporativo: { backgroundColor: '#0f172a', color: '#fff', padding: '80px 8%', textAlign: 'center', borderBottom: '4px solid #059669' },
+  seccionGris: { padding: '60px 8%', backgroundColor: '#f8fafc', display: 'flex', justifyContent: 'center' },
+  proCard: { backgroundColor: '#fff', padding: '40px', borderRadius: '20px', border: '1px solid #cbd5e1', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)', maxWidth: '800px', width: '100%' },
+  gridCuadrosDestacados: { display: 'flex', gap: '30px', flexWrap: 'wrap', marginTop: '20px' },
+  cuadroDestacado: { flex: 1, minWidth: '250px', padding: '40px 30px', backgroundColor: '#fff', borderRadius: '24px', textAlign: 'left', border: '1px solid #cbd5e1', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' },
+  tituloCuadro: { fontSize: '22px', color: '#0f172a', margin: '0 0 12px 0', fontWeight: '800' },
+  textoCuadro: { color: '#475569', lineHeight: '1.6', fontSize: '15px', fontWeight: '500', margin: 0 },
+  cardGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' },
+  mediaCard: { backgroundColor: '#fff', borderRadius: '12px', overflow: 'hidden', border: '1px solid #cbd5e1', cursor: 'pointer', transition: 'transform 0.2s, boxShadow 0.2s', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' },
+  badge: { backgroundColor: '#f1f5f9', color: '#475569', padding: '4px 10px', borderRadius: '12px', fontSize: '12px', fontWeight: 'bold', display: 'inline-block', marginBottom: '10px', border: '1px solid #e2e8f0' },
+  planCard: (destacado) => ({ flex: 1, minWidth: '300px', backgroundColor: '#fff', padding: '40px 30px', borderRadius: '24px', border: destacado ? '3px solid #059669' : '1px solid #94a3b8', boxShadow: destacado ? '0 20px 25px -5px rgba(5, 150, 105, 0.15)' : '0 10px 15px -3px rgba(0,0,0,0.1)', position: 'relative', overflow: 'hidden' }),
+};
